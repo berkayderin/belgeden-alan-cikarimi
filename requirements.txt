@@ -1,0 +1,11 @@
+# Temel (A yöntemi, veri, değerlendirme). Sürümler sabit: tekrarlanabilirlik için.
+# Sistemde ayrıca Tesseract 5.x gerekir: macOS `brew install tesseract`, Ubuntu `apt install tesseract-ocr`
+huggingface_hub==2.7.0
+numpy==2.5.5
+pandas==3.1.2
+pillow==13.0.0
+pyarrow==26.0.1
+pytesseract==0.3.13
+RapidFuzz==3.14.7
+pytest==9.2.0
+gradio==6.33.0

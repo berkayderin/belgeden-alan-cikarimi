@@ -1,0 +1,13 @@
+100 fiş, OCR başlıyor
+{'method': 'rules', 'kind': 'blur', 'level': 0, 'mean': 0.4875, 'company': 0.43, 'date': 0.64, 'address': 0.21, 'total': 0.67}
+{'method': 'rules', 'kind': 'blur', 'level': 1, 'mean': 0.4825, 'company': 0.45, 'date': 0.66, 'address': 0.19, 'total': 0.63}
+{'method': 'rules', 'kind': 'blur', 'level': 2, 'mean': 0.4, 'company': 0.37, 'date': 0.51, 'address': 0.1, 'total': 0.62}
+{'method': 'rules', 'kind': 'blur', 'level': 3, 'mean': 0.1925, 'company': 0.2, 'date': 0.22, 'address': 0.09, 'total': 0.26}
+{'method': 'rules', 'kind': 'scale', 'level': 1.0, 'mean': 0.4875, 'company': 0.43, 'date': 0.64, 'address': 0.21, 'total': 0.67}
+{'method': 'rules', 'kind': 'scale', 'level': 0.75, 'mean': 0.4725, 'company': 0.42, 'date': 0.6, 'address': 0.18, 'total': 0.69}
+{'method': 'rules', 'kind': 'scale', 'level': 0.5, 'mean': 0.41, 'company': 0.42, 'date': 0.54, 'address': 0.12, 'total': 0.56}
+{'method': 'rules', 'kind': 'scale', 'level': 0.35, 'mean': 0.27, 'company': 0.29, 'date': 0.31, 'address': 0.08, 'total': 0.4}
+{'method': 'rules', 'kind': 'jpeg', 'level': 95, 'mean': 0.4825, 'company': 0.4, 'date': 0.65, 'address': 0.19, 'total': 0.69}
+{'method': 'rules', 'kind': 'jpeg', 'level': 50, 'mean': 0.4625, 'company': 0.42, 'date': 0.6, 'address': 0.19, 'total': 0.64}
+{'method': 'rules', 'kind': 'jpeg', 'level': 20, 'mean': 0.45, 'company': 0.4, 'date': 0.59, 'address': 0.16, 'total': 0.65}
+grafikler: /Users/berkay/Desktop/final-yapay-zeka/results/figures

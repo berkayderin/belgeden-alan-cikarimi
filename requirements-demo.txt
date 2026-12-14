@@ -1,0 +1,10 @@
+# Demo imajı için (CPU). Eğitim paketleri (datasets, seqeval, pytest...) yok.
+numpy==2.5.5
+pillow==13.0.0
+pytesseract==0.3.13
+RapidFuzz==3.14.7
+gradio==6.33.0
+torch==2.15.0
+transformers==5.27.1
+sentencepiece==0.2.3
+protobuf==7.37.0

@@ -1,0 +1,9 @@
+.venv
+.git
+data/sroie
+data/ocr
+data/tr_fis
+results
+notebooks
+paper
+**/__pycache__

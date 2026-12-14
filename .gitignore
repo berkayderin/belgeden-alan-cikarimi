@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Veri ve ara çıktılar betiklerle yeniden üretilir; depoya konmaz
+data/sroie/
+data/ocr/
+data/tr_fis/
+models/
+results/preds/
+
+# Bölünme listeleri ve metrikler küçük; depoda kalır
+!data/splits/
