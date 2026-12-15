@@ -2,7 +2,10 @@
 \toprule
 Yöntem & \texttt{company} & \texttt{date} & \texttt{address} & \texttt{total} & Ortalama & sn/fiş \\
 \midrule
-A -- Tesseract + kurallar & 0,424 & 0,709 & 0,239 & 0,651 & 0,506 \scriptsize(0,473--0,539) & – \\
-A$^*$ -- hatasız OCR + kurallar & \textbf{0,793} & \textbf{0,974} & \textbf{0,545} & \textbf{0,922} & 0,808 \scriptsize(0,789--0,828) & – \\
+A -- Tesseract + kurallar & 0,424 & 0,709 & 0,239 & 0,651 & 0,506 \scriptsize(0,473--0,539) & 0,38 \\
+A$^*$ -- hatasız OCR + kurallar & 0,793 & 0,974 & 0,545 & 0,922 & 0,808 \scriptsize(0,789--0,828) & – \\
+B -- Tesseract + LayoutLMv3 & 0,510 & 0,718 & 0,383 & 0,720 & 0,583 \scriptsize(0,550--0,615) & 0,49 \\
+B$^*$ -- hatasız OCR + LayoutLMv3 & \textbf{0,925} & \textbf{0,994} & \textbf{0,818} & \textbf{0,986} & 0,931 \scriptsize(0,916--0,945) & – \\
+C -- Donut & 0,804 & 0,885 & 0,631 & 0,830 & 0,787 \scriptsize(0,764--0,813) & 0,82 \\
 \bottomrule
 \end{tabular}

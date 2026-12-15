@@ -1,0 +1,22 @@
+721 eğitim penceresi, cihaz: cuda
+[transformers] [1mLayoutLMv3ForTokenClassification LOAD REPORT[0m from: microsoft/layoutlmv3-base
+Key               | Status  | 
+------------------+---------+-
+classifier.bias   | MISSING | 
+classifier.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1286.50it/s]
+  sched.step()
+epoch 1/10  loss 0.4523  0.8 dk
+epoch 2/10  loss 0.0429  1.5 dk
+epoch 3/10  loss 0.0247  2.3 dk
+epoch 4/10  loss 0.0156  3.1 dk
+epoch 5/10  loss 0.0107  3.8 dk
+epoch 6/10  loss 0.0077  4.6 dk
+epoch 7/10  loss 0.0070  5.4 dk
+epoch 8/10  loss 0.0054  6.1 dk
+epoch 9/10  loss 0.0036  6.9 dk
+epoch 10/10  loss 0.0028  7.7 dk
+tahminler: /tmp/w/results/preds/layoutlmv3star_gt_standard.jsonl

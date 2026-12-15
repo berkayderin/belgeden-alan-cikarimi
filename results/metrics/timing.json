@@ -1,0 +1,9 @@
+{
+ "machine": "arm64 macOS-27.0.1-arm64-arm-64bit",
+ "n": 30,
+ "seconds_per_doc": {
+  "rules_tesseract": 0.3808058319690948,
+  "layoutlmv3_tesseract": 0.4852427111317714,
+  "donut": 0.8205385458345215
+ }
+}

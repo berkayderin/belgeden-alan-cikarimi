@@ -142,25 +142,26 @@ _Son güncelleme: 14.12.2026_
 - [x] **A\*:** aynı kurallar veri setinin hatasız OCR'ıyla (ek kontrol, plan dışı)
 - [x] Ortak değerlendirme betiği: normalizasyon öncesi/sonrası tam eşleşme, benzerlik, bootstrap GA, süre
 - [x] Hata tipolojisi sınıflandırıcısı (biçim / OCR / konum / eksik)
-- [x] Birim testleri (`pytest`, 6 test)
-- [x] README: kurulum, veri, çalıştırma, sonuç tablosu, lisanslar (B/C eklendikçe güncellenecek)
-- [ ] **B:** LayoutLMv3-base'i SROIE'ye ince ayar (Tesseract OCR girdisiyle, BIO etiketleme), Colab notebook
-  - [ ] Etiketleme: anahtar değerleri OCR kelimelerine eşleyip BIO etiketi üretme
-  - [ ] Eğitim: `seed=42`, standart ve şablon ayrık bölünme için ayrı ayrı
-  - [ ] Tahminleri aynı JSONL biçiminde `results/preds/` altına yazma
-- [ ] **B\*:** aynı modeli veri setinin hatasız OCR metniyle çalıştırma
-- [ ] **C:** Donut'ı SROIE'ye ince ayar (Colab T4 için düşük çözünürlük)
-- [ ] Süre ölçümü: bütün yöntemler aynı makinede, tek süreçle (şu anki 0,54 sn 6 paralel süreçle ölçüldü)
-- [ ] Bozulma deneyi betiği (`src/corrupt/`) ve eğri grafikleri
-- [ ] TR-Fiş-50: topla, maskele, etiketle, test et (Türkçe Tesseract paketi: `brew install tesseract-lang`)
-- [ ] Tekrarlanabilirlik: `run_baseline.sh` gibi B ve C için de tek komutluk betik
-- [ ] GitHub'a yükle (public ya da hocayı davet et), ilk commit
+- [x] Birim testleri (`pytest`, 11 test)
+- [x] README: kurulum, veri, çalıştırma, bütün sonuç tabloları, lisanslar
+- [x] **B:** LayoutLMv3-base'i SROIE'ye ince ayar (Tesseract OCR girdisiyle, BIO etiketleme): Kaggle T4'te eğitildi (`scripts/colab_run.sh`)
+  - [x] Etiketleme: anahtar değerleri OCR kelimelerine eşleyip BIO etiketi üretme
+  - [x] Eğitim: `seed=42`, standart ve şablon ayrık bölünme için ayrı ayrı
+  - [x] Tahminleri aynı JSONL biçiminde `results/preds/` altına yazma
+- [x] **B\*:** aynı modeli veri setinin hatasız OCR metniyle çalıştırma
+- [x] **C:** Donut'ı SROIE'ye ince ayar (1280x960, CORD-v2'den başlatılır): Kaggle T4'te eğitildi
+- [x] Süre ölçümü: bütün yöntemler aynı makinede, tek süreçle (`scripts/time_methods.py`)
+- [x] Bozulma deneyi betiği (`src/corrupt/`) ve eğri grafikleri (A, B, C)
+- [x] TR-Fiş-50: SCU-CENG/Receipt-Dataset'ten 50 gerçek fiş (seed=42), Türkçe Tesseract; A, B, C test edildi (yerelde)
+- [x] Tekrarlanabilirlik: `run_models.sh` (yerel) ve `colab_run.sh` (GPU) tek komutluk betikler
+- [x] GitHub: private depo https://github.com/berkayderin/belgeden-alan-cikarimi (hocayı davet etmek kaldı)
 
 ### Demo
 - [x] Gradio arayüzü (`app/app.py`): fiş yükle, alanlar tabloda, OCR kutuları renkli, süre, SROIE örneklerinde doğru cevap ve ✓/✗
 - [x] Yerelde çalışıyor: `python app/app.py` → http://127.0.0.1:7860
 - [ ] B ve C'yi arayüze sütun olarak ekle (`METHODS` sözlüğü)
-- [ ] Dockerfile (Tesseract dahil, port 7860) ve Hetzner/Dokploy'a kurulum
+- [x] Dockerfile (Tesseract dahil, port 7860)
+- [ ] Hetzner/Dokploy'a kurulum
 - [ ] KVKK: sunucu yurt dışında; demoda yalnızca SROIE ya da maskelenmiş fiş kullan
 
 ### Makale (10–15 sayfa)

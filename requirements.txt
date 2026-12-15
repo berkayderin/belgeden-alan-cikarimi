@@ -9,3 +9,14 @@ pytesseract==0.3.13
 RapidFuzz==3.14.7
 pytest==9.2.0
 gradio==6.33.0
+
+# B ve C yöntemleri (LayoutLMv3, Donut), bozulma deneyi grafikleri
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.27.1
+accelerate==1.16.0
+datasets==5.2.0
+seqeval==1.2.2
+sentencepiece==0.2.3
+timm==1.0.32
+matplotlib==3.11.2

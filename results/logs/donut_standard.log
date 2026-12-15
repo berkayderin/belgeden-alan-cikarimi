@@ -1,0 +1,33 @@
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+626 eğitim fişi, cihaz: cuda
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1170.16it/s]
+  sched.step()
+  epoch 1 adım 100/626 loss 5.5535 0.8 dk
+  epoch 1 adım 200/626 loss 4.2118 1.7 dk
+  epoch 1 adım 300/626 loss 3.4421 2.6 dk
+  epoch 1 adım 400/626 loss 3.0035 3.4 dk
+  epoch 1 adım 500/626 loss 2.6728 4.3 dk
+  epoch 1 adım 600/626 loss 2.4346 5.1 dk
+epoch 1/4  loss 2.3782  5.3 dk
+  epoch 2 adım 100/626 loss 0.7226 6.1 dk
+  epoch 2 adım 200/626 loss 0.5360 6.9 dk
+  epoch 2 adım 300/626 loss 0.4908 7.8 dk
+  epoch 2 adım 400/626 loss 0.4241 8.6 dk
+  epoch 2 adım 500/626 loss 0.3812 9.4 dk
+  epoch 2 adım 600/626 loss 0.3580 10.3 dk
+epoch 2/4  loss 0.3518  10.5 dk
+  epoch 3 adım 100/626 loss 0.1358 11.4 dk
+  epoch 3 adım 200/626 loss 0.1303 12.2 dk
+  epoch 3 adım 300/626 loss 0.1257 13.1 dk
+  epoch 3 adım 400/626 loss 0.1197 13.8 dk
+  epoch 3 adım 500/626 loss 0.1217 14.7 dk
+  epoch 3 adım 600/626 loss 0.1149 15.6 dk
+epoch 3/4  loss 0.1143  15.8 dk
+  epoch 4 adım 100/626 loss 0.0562 16.6 dk
+  epoch 4 adım 200/626 loss 0.0531 17.4 dk
+  epoch 4 adım 300/626 loss 0.0571 18.2 dk
+  epoch 4 adım 400/626 loss 0.0617 19.1 dk
+  epoch 4 adım 500/626 loss 0.0584 20.0 dk
+  epoch 4 adım 600/626 loss 0.0574 20.8 dk
+epoch 4/4  loss 0.0569  21.1 dk
+tahminler: /tmp/w/results/preds/donut_standard.jsonl

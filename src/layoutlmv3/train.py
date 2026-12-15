@@ -88,6 +88,8 @@ def train(args, processor, out_dir):
     steps = args.epochs * ((len(items) + args.bs - 1) // args.bs)
     sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
     g = torch.Generator().manual_seed(SEED)
+    amp = DEVICE == "cuda"  # GPU (T4): fp16 karma duyarlık
+    scaler = torch.amp.GradScaler("cuda", enabled=amp)
     model.train()
     t0 = time.time()
     for ep in range(args.epochs):
@@ -96,10 +98,13 @@ def train(args, processor, out_dir):
         for b in range(0, len(order), args.bs):
             batch = [items[i] for i in order[b:b + args.bs]]
             inputs = {k: torch.stack([x[k] for x in batch]).to(DEVICE) for k in batch[0]}
-            loss = model(**inputs).loss
-            loss.backward()
+            with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
+                loss = model(**inputs).loss
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step()
+            scaler.step(opt)
+            scaler.update()
             sched.step()
             opt.zero_grad()
             total += loss.item() * len(batch)

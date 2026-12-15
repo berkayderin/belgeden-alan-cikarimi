@@ -13,3 +13,10 @@ results/preds/
 
 # Bölünme listeleri ve metrikler küçük; depoda kalır
 !data/splits/
+
+# Colab aktarım paketleri
+colab_bundle.tgz
+colab_outputs.tgz
+colab_results.tgz
+colab_layoutlmv3.tgz
+colab_donut.tgz

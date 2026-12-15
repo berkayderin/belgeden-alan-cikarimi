@@ -1,5 +1,4 @@
-742 eğitim penceresi, cihaz: mps
-Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 9624.54it/s]
+742 eğitim penceresi, cihaz: cuda
 [transformers] [1mLayoutLMv3ForTokenClassification LOAD REPORT[0m from: microsoft/layoutlmv3-base
 Key               | Status  | 
 ------------------+---------+-
@@ -8,3 +7,16 @@ classifier.bias   | MISSING |
 
 Notes:
 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00, 29.75it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 21.80it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 22.42it/s]
+  sched.step()
+epoch 1/10  loss 0.4662  0.8 dk
+epoch 2/10  loss 0.0775  1.5 dk
+epoch 3/10  loss 0.0489  2.3 dk
+epoch 4/10  loss 0.0330  3.1 dk
+epoch 5/10  loss 0.0243  3.9 dk
+epoch 6/10  loss 0.0173  4.7 dk
+epoch 7/10  loss 0.0126  5.5 dk
+epoch 8/10  loss 0.0073  6.3 dk
+epoch 9/10  loss 0.0049  7.1 dk
+epoch 10/10  loss 0.0041  7.9 dk
+tahminler: /tmp/w/results/preds/layoutlmv3_tesseract_standard.jsonl

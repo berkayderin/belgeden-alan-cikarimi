@@ -1,0 +1,76 @@
+{
+ "file": "results/preds/layoutlmv3_tesseract_tr_fis.jsonl",
+ "n": 50,
+ "fields": {
+  "company": {
+   "exact_raw": 0.0,
+   "exact": 0.14,
+   "exact_ci95": [
+    0.06,
+    0.24
+   ],
+   "sim": 0.14857142857142858,
+   "errors": {
+    "dogru": 0,
+    "bicim": 7,
+    "ocr": 34,
+    "konum": 0,
+    "eksik": 9
+   }
+  },
+  "date": {
+   "exact_raw": 0.0,
+   "exact": 0.1,
+   "exact_ci95": [
+    0.02,
+    0.2
+   ],
+   "sim": 0.1,
+   "errors": {
+    "dogru": 0,
+    "bicim": 5,
+    "ocr": 30,
+    "konum": 0,
+    "eksik": 15
+   }
+  },
+  "address": {
+   "exact_raw": 0.92,
+   "exact": 0.92,
+   "exact_ci95": [
+    0.84,
+    0.98
+   ],
+   "sim": 0.92,
+   "errors": {
+    "dogru": 46,
+    "bicim": 0,
+    "ocr": 0,
+    "konum": 4,
+    "eksik": 0
+   }
+  },
+  "total": {
+   "exact_raw": 0.02,
+   "exact": 0.16,
+   "exact_ci95": [
+    0.06,
+    0.28
+   ],
+   "sim": 0.17,
+   "errors": {
+    "dogru": 1,
+    "bicim": 7,
+    "ocr": 28,
+    "konum": 1,
+    "eksik": 13
+   }
+  }
+ },
+ "mean_exact": 0.33,
+ "mean_exact_ci95": [
+  0.29,
+  0.38
+ ],
+ "seconds_per_doc": 0.620604959980119
+}

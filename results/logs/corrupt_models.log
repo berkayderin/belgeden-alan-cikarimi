@@ -1,0 +1,24 @@
+100 fiş, OCR başlıyor
+{'method': 'layoutlmv3', 'kind': 'blur', 'level': 0, 'mean': 0.55, 'company': 0.49, 'date': 0.65, 'address': 0.3, 'total': 0.76}
+{'method': 'layoutlmv3', 'kind': 'blur', 'level': 1, 'mean': 0.53, 'company': 0.48, 'date': 0.69, 'address': 0.27, 'total': 0.68}
+{'method': 'layoutlmv3', 'kind': 'blur', 'level': 2, 'mean': 0.435, 'company': 0.39, 'date': 0.54, 'address': 0.15, 'total': 0.66}
+{'method': 'layoutlmv3', 'kind': 'blur', 'level': 3, 'mean': 0.2025, 'company': 0.2, 'date': 0.21, 'address': 0.13, 'total': 0.27}
+{'method': 'layoutlmv3', 'kind': 'scale', 'level': 1.0, 'mean': 0.55, 'company': 0.49, 'date': 0.65, 'address': 0.3, 'total': 0.76}
+{'method': 'layoutlmv3', 'kind': 'scale', 'level': 0.75, 'mean': 0.52, 'company': 0.49, 'date': 0.63, 'address': 0.24, 'total': 0.72}
+{'method': 'layoutlmv3', 'kind': 'scale', 'level': 0.5, 'mean': 0.45, 'company': 0.47, 'date': 0.58, 'address': 0.19, 'total': 0.56}
+{'method': 'layoutlmv3', 'kind': 'scale', 'level': 0.35, 'mean': 0.295, 'company': 0.33, 'date': 0.31, 'address': 0.12, 'total': 0.42}
+{'method': 'layoutlmv3', 'kind': 'jpeg', 'level': 95, 'mean': 0.545, 'company': 0.5, 'date': 0.66, 'address': 0.28, 'total': 0.74}
+{'method': 'layoutlmv3', 'kind': 'jpeg', 'level': 50, 'mean': 0.525, 'company': 0.5, 'date': 0.62, 'address': 0.28, 'total': 0.7}
+{'method': 'layoutlmv3', 'kind': 'jpeg', 'level': 20, 'mean': 0.505, 'company': 0.45, 'date': 0.61, 'address': 0.26, 'total': 0.7}
+{'method': 'donut', 'kind': 'blur', 'level': 0, 'mean': 0.785, 'company': 0.81, 'date': 0.88, 'address': 0.61, 'total': 0.84}
+{'method': 'donut', 'kind': 'blur', 'level': 1, 'mean': 0.775, 'company': 0.8, 'date': 0.87, 'address': 0.59, 'total': 0.84}
+{'method': 'donut', 'kind': 'blur', 'level': 2, 'mean': 0.695, 'company': 0.74, 'date': 0.83, 'address': 0.38, 'total': 0.83}
+{'method': 'donut', 'kind': 'blur', 'level': 3, 'mean': 0.465, 'company': 0.58, 'date': 0.54, 'address': 0.15, 'total': 0.59}
+{'method': 'donut', 'kind': 'scale', 'level': 1.0, 'mean': 0.785, 'company': 0.81, 'date': 0.88, 'address': 0.61, 'total': 0.84}
+{'method': 'donut', 'kind': 'scale', 'level': 0.75, 'mean': 0.7825, 'company': 0.81, 'date': 0.88, 'address': 0.61, 'total': 0.83}
+{'method': 'donut', 'kind': 'scale', 'level': 0.5, 'mean': 0.7625, 'company': 0.78, 'date': 0.85, 'address': 0.59, 'total': 0.83}
+{'method': 'donut', 'kind': 'scale', 'level': 0.35, 'mean': 0.7225, 'company': 0.74, 'date': 0.84, 'address': 0.48, 'total': 0.83}
+{'method': 'donut', 'kind': 'jpeg', 'level': 95, 'mean': 0.78, 'company': 0.81, 'date': 0.88, 'address': 0.61, 'total': 0.82}
+{'method': 'donut', 'kind': 'jpeg', 'level': 50, 'mean': 0.7725, 'company': 0.79, 'date': 0.87, 'address': 0.62, 'total': 0.81}
+{'method': 'donut', 'kind': 'jpeg', 'level': 20, 'mean': 0.7775, 'company': 0.79, 'date': 0.87, 'address': 0.63, 'total': 0.82}
+grafikler: /tmp/w/results/figures

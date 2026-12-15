@@ -70,6 +70,8 @@ def train(args, out_dir):
     steps = args.epochs * len(items) // args.accum
     sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
     g = torch.Generator().manual_seed(SEED)
+    amp = DEVICE == "cuda"  # GPU (T4): fp16 karma duyarlık
+    scaler = torch.amp.GradScaler("cuda", enabled=amp)
     model.train()
     t0 = time.time()
     for ep in range(args.epochs):
@@ -77,12 +79,16 @@ def train(args, out_dir):
         total = 0.0
         for n, i in enumerate(order, 1):
             doc_id, labels = items[i]
-            loss = model(pixel_values=pixels(processor, doc_id).to(DEVICE), labels=labels[None].to(DEVICE)).loss
-            (loss / args.accum).backward()
+            with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
+                loss = model(pixel_values=pixels(processor, doc_id).to(DEVICE),
+                             labels=labels[None].to(DEVICE)).loss
+            scaler.scale(loss / args.accum).backward()
             total += loss.item()
             if n % args.accum == 0 or n == len(order):
+                scaler.unscale_(opt)
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                opt.step()
+                scaler.step(opt)
+                scaler.update()
                 sched.step()
                 opt.zero_grad()
             if n % 100 == 0:

@@ -1,0 +1,76 @@
+{
+ "file": "results/preds/donut_tr_fis.jsonl",
+ "n": 50,
+ "fields": {
+  "company": {
+   "exact_raw": 0.0,
+   "exact": 0.14,
+   "exact_ci95": [
+    0.06,
+    0.24
+   ],
+   "sim": 0.44175206893931024,
+   "errors": {
+    "dogru": 0,
+    "bicim": 7,
+    "ocr": 0,
+    "konum": 37,
+    "eksik": 6
+   }
+  },
+  "date": {
+   "exact_raw": 0.02,
+   "exact": 0.06,
+   "exact_ci95": [
+    0.0,
+    0.14
+   ],
+   "sim": 0.3891342564705889,
+   "errors": {
+    "dogru": 1,
+    "bicim": 2,
+    "ocr": 0,
+    "konum": 32,
+    "eksik": 15
+   }
+  },
+  "address": {
+   "exact_raw": 0.46,
+   "exact": 0.46,
+   "exact_ci95": [
+    0.32,
+    0.6
+   ],
+   "sim": 0.46,
+   "errors": {
+    "dogru": 23,
+    "bicim": 0,
+    "ocr": 0,
+    "konum": 27,
+    "eksik": 0
+   }
+  },
+  "total": {
+   "exact_raw": 0.04,
+   "exact": 0.34,
+   "exact_ci95": [
+    0.22,
+    0.48
+   ],
+   "sim": 0.4582857142857143,
+   "errors": {
+    "dogru": 2,
+    "bicim": 15,
+    "ocr": 0,
+    "konum": 16,
+    "eksik": 17
+   }
+  }
+ },
+ "mean_exact": 0.25,
+ "mean_exact_ci95": [
+  0.205,
+  0.295
+ ],
+ "seconds_per_doc": 1.0275309291039594
+}

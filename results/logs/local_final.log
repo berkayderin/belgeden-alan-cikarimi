@@ -1,0 +1,8 @@
+tahminler: /Users/berkay/Desktop/final-yapay-zeka/results/preds/layoutlmv3_tesseract_tr_fis.jsonl
+tahminler: /Users/berkay/Desktop/final-yapay-zeka/results/preds/donut_tr_fis.jsonl
+rules_tesseract: 0.381 sn/fiş
+layoutlmv3_tesseract: 0.485 sn/fiş
+donut: 0.821 sn/fiş
+| B* · hatasız OCR + LayoutLMv3 | 70 | 55 | 35 | 6 |
+| C · Donut | 47 | 0 | 279 | 16 |
+
