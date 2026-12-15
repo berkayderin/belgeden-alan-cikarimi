@@ -159,7 +159,7 @@ _Son güncelleme: 14.12.2026_
 ### Demo
 - [x] Gradio arayüzü (`app/app.py`): fiş yükle, alanlar tabloda, OCR kutuları renkli, süre, SROIE örneklerinde doğru cevap ve ✓/✗
 - [x] Yerelde çalışıyor: `python app/app.py` → http://127.0.0.1:7860
-- [ ] B ve C'yi arayüze sütun olarak ekle (`METHODS` sözlüğü)
+- [x] B ve C arayüzde sütun olarak (`load_methods`)
 - [x] Dockerfile (Tesseract dahil, port 7860)
 - [ ] Hetzner/Dokploy'a kurulum
 - [ ] KVKK: sunucu yurt dışında; demoda yalnızca SROIE ya da maskelenmiş fiş kullan
