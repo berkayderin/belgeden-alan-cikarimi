@@ -123,7 +123,7 @@ Her seferinde tek bir bozulma değiştirilir. Çıktı, bozulma seviyesine karş
 
 ## 6. Final yapılacaklar listesi
 
-_Son güncelleme: 14.12.2026_
+_Son güncelleme: 15.12.2026_
 
 ### Şu ana kadarki sonuçlar (A yöntemi, standart bölünme, test n=347)
 | | company | date | address | total | ortalama |
@@ -155,11 +155,15 @@ _Son güncelleme: 14.12.2026_
 - [x] TR-Fiş-50: SCU-CENG/Receipt-Dataset'ten 50 gerçek fiş (seed=42), Türkçe Tesseract; A, B, C test edildi (yerelde)
 - [x] Tekrarlanabilirlik: `run_models.sh` (yerel) ve `colab_run.sh` (GPU) tek komutluk betikler
 - [x] GitHub: private depo https://github.com/berkayderin/belgeden-alan-cikarimi (hocayı davet etmek kaldı)
+- [ ] Hocayı depoya davet et (GitHub kullanıcı adı bekleniyor)
+- [~] **Ek deney (plan dışı, B1):** B ve C'yi SCU-CENG'in kalan ~1.000 fişiyle Türkçe ince ayar; TR-Fiş-50'de test (`colab_run.sh tr_fis`)
+- [ ] İsteğe bağlı: kendi topladığımız 50 fiş (maskeli, %20'si ikinci kişiyle etiketli): vizedeki sözün tam karşılığı
 
 ### Demo
 - [x] Gradio arayüzü (`app/app.py`): fiş yükle, alanlar tabloda, OCR kutuları renkli, süre, SROIE örneklerinde doğru cevap ve ✓/✗
 - [x] Yerelde çalışıyor: `python app/app.py` → http://127.0.0.1:7860
 - [x] B ve C arayüzde sütun olarak (`load_methods`)
+- [ ] Türkçe mod: dil seçimi (Tesseract tur) ve Türkçe ince ayarlı modeller (yalnızca yerelde)
 - [x] Dockerfile (Tesseract dahil, port 7860)
 - [ ] Hetzner/Dokploy'a kurulum
 - [ ] KVKK: sunucu yurt dışında; demoda yalnızca SROIE ya da maskelenmiş fiş kullan

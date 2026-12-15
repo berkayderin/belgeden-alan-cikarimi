@@ -83,7 +83,8 @@ def train(args, processor, out_dir):
     items = build_train(processor, load_split(args.split, "train"), args.ocr)
     print(f"{len(items)} eğitim penceresi, cihaz: {DEVICE}", flush=True)
     model = LayoutLMv3ForTokenClassification.from_pretrained(
-        BASE, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id=LABEL2ID).to(DEVICE)
+        args.init or BASE, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)),
+        label2id=LABEL2ID).to(DEVICE)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     steps = args.epochs * ((len(items) + args.bs - 1) // args.bs)
     sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
@@ -158,7 +159,8 @@ def predict(args, model_dir):
         ocr_sec = json.loads(timing.read_text())["seconds_per_doc"]
     name = "layoutlmv3" if args.ocr == "tesseract" else "layoutlmv3star"
     split = args.eval_split or args.split
-    out = ROOT / "results" / "preds" / f"{name}_{args.ocr}_{split}.jsonl"
+    ft = "_ft" if args.split == "tr_fis" else ""  # Türkçe fişlerle ince ayarlı model
+    out = ROOT / "results" / "preds" / f"{name}_{args.ocr}_{split}{ft}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w") as fh:
         for doc_id in load_split(split, "test"):
@@ -175,7 +177,7 @@ def predict(args, model_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="standard", choices=["standard", "template"])
+    ap.add_argument("--split", default="standard", choices=["standard", "template", "tr_fis"])
     ap.add_argument("--ocr", default="tesseract", choices=["tesseract", "gt"])
     ap.add_argument("--eval-split", choices=["standard", "template", "tr_fis"],
                     help="farklı bir kümede test (ör. tr_fis); verilmezse --split")
@@ -183,6 +185,7 @@ def main():
     ap.add_argument("--bs", type=int, default=4)
     ap.add_argument("--lr", type=float, default=3e-5)
     ap.add_argument("--predict-only", action="store_true")
+    ap.add_argument("--init", help="başlangıç modeli (ör. SROIE'de eğitilmiş klasör); verilmezse " + BASE)
     args = ap.parse_args()
 
     model_dir = ROOT / "models" / f"layoutlmv3_{args.ocr}_{args.split}"

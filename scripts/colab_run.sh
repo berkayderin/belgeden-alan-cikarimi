@@ -4,6 +4,7 @@
 # Yerelde hazırlanan paket (kod + bölünmeler + Tesseract OCR önbelleği) Colab'a yüklenir:
 #   !tar xzf colab_bundle.tgz && bash scripts/colab_run.sh <aşama>
 # Aşamalar (öncelik sırasıyla): layoutlmv3, donut_standard, corrupt, donut_template, all
+# tr_fis: SROIE'de eğitilmiş B ve C'yi Türkçe fişlerle ince ayar (models/ içinde önceki modeller olmalı)
 # Ücretsiz oturum kota dolunca ya da boşta kalınca silinir; her aşamadan sonra
 # sonuçlar ayrı paketlenip indirilir, böylece yarıda kalsa da kazanılan kaybolmaz.
 # OCR önbelleği yerelden gelir: B, A ile birebir aynı OCR'ı (Tesseract 5.5.5) kullanır.
@@ -21,7 +22,7 @@ setup() {
   pip -q install transformers==5.27.1 sentencepiece==0.2.3 rapidfuzz==3.14.7 pytesseract==0.3.13 \
     seqeval==1.2.2 matplotlib 2>&1 | tail -2
   python -c "import torch; print('GPU:', torch.cuda.get_device_name(0))"
-  [ -d data/sroie/test ] || python scripts/download_sroie.py 2>&1 | quiet
+  [ "$STAGE" = tr_fis ] || [ -d data/sroie/test ] || python scripts/download_sroie.py 2>&1 | quiet
 }
 
 # B ve B*: iki bölünme x iki OCR
@@ -49,12 +50,23 @@ corrupt() {
   python scripts/run_corrupt.py --methods layoutlmv3 donut 2>&1 | quiet | tee "$LOG/corrupt_models.log"
 }
 
+# Türkçe ince ayar: fişler herkese açık SCU-CENG deposundan iner (aynı commit, aynı küçültme),
+# OCR önbelleği yerelden gelir. Test kümesi TR-Fiş-50, satıcıları eğitimde yok.
+tr_fis() {
+  python scripts/download_tr_fis.py --train 2>&1 | tail -1
+  python -m src.layoutlmv3.train --split tr_fis --ocr tesseract --init models/layoutlmv3_tesseract_standard \
+    2>&1 | quiet | tee "$LOG/layoutlmv3_tesseract_tr_fis_ft.log"
+  python -m src.donut.train --split tr_fis --init models/donut_standard --epochs 4 \
+    2>&1 | quiet | tee "$LOG/donut_tr_fis_ft.log"
+}
+
 setup
 case "$STAGE" in
   layoutlmv3) layoutlmv3 ;;
   donut_standard) donut standard ;;
   corrupt) corrupt ;;
   donut_template) donut template ;;
+  tr_fis) tr_fis ;;
   all) layoutlmv3; donut standard; corrupt; donut template ;;
 esac
 

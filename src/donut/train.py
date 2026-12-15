@@ -60,9 +60,15 @@ def pixels(processor, doc_id):
     return processor(Image.open(image_path(doc_id)).convert("RGB"), return_tensors="pt").pixel_values
 
 
+def load_init(model_dir):
+    """Daha önce eğitilmiş Donut'tan devam (özel belirteçler zaten ekli)."""
+    processor = setup_processor(DonutProcessor.from_pretrained(model_dir))
+    return processor, VisionEncoderDecoderModel.from_pretrained(model_dir)
+
+
 def train(args, out_dir):
     set_seed()
-    processor, model = load_base()
+    processor, model = load_init(args.init) if args.init else load_base()
     model.to(DEVICE)
     items = build_items(processor, load_split(args.split, "train"))
     print(f"{len(items)} eğitim fişi, cihaz: {DEVICE}", flush=True)
@@ -103,7 +109,8 @@ def train(args, out_dir):
 def predict(args, model_dir):
     extractor = DonutExtractor(model_dir)
     split = args.eval_split or args.split
-    out = ROOT / "results" / "preds" / f"donut_{split}.jsonl"
+    ft = "_ft" if args.split == "tr_fis" else ""  # Türkçe fişlerle ince ayarlı model
+    out = ROOT / "results" / "preds" / f"donut_{split}{ft}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w") as fh:
         for doc_id in load_split(split, "test"):
@@ -117,13 +124,14 @@ def predict(args, model_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="standard", choices=["standard", "template"])
+    ap.add_argument("--split", default="standard", choices=["standard", "template", "tr_fis"])
     ap.add_argument("--eval-split", choices=["standard", "template", "tr_fis"],
                     help="farklı bir kümede test (ör. tr_fis); verilmezse --split")
     ap.add_argument("--epochs", type=int, default=5)
     ap.add_argument("--accum", type=int, default=4)
     ap.add_argument("--lr", type=float, default=3e-5)
     ap.add_argument("--predict-only", action="store_true")
+    ap.add_argument("--init", help="başlangıç modeli (ör. SROIE'de eğitilmiş klasör); verilmezse " + BASE)
     args = ap.parse_args()
 
     model_dir = ROOT / "models" / f"donut_{args.split}"

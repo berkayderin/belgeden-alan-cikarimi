@@ -41,8 +41,8 @@ def main():
     ids = ids[: args.limit]
     OUT.mkdir(parents=True, exist_ok=True)
     with Pool(args.workers) as pool:
-        times = [t for t in pool.imap_unordered(work, ids, chunksize=4) if t > 0]
-    if len(times) > 100:  # yalnızca tam SROIE koşusunun süresi kaydedilir
+        times = [t for t, d in zip(pool.imap(work, ids, chunksize=4), ids) if t > 0 and not d.startswith("tr_")]
+    if len(times) > 100:  # yalnızca tam SROIE koşusunun süresi kaydedilir (Türkçe fişler hariç)
         avg = sum(times) / len(times)
         print(f"{len(times)} fiş OCR'landı, fiş başına ortalama {avg:.2f} sn")
         (DATA / "ocr" / "tesseract_timing.json").write_text(
