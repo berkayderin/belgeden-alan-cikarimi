@@ -1,6 +1,6 @@
 """Gradio demo: fiş görüntüsü yükle, yöntemlerin bulduğu alanları yan yana gör.
 
-Şimdilik A yöntemi (Tesseract + kurallar) bağlı; B ve C eğitildikçe METHODS sözlüğüne eklenir.
+A (Tesseract + kurallar) her zaman; B ve C, eğitilmiş modelleri models/ altında varsa eklenir.
 SROIE örneklerinden biri seçilirse doğru cevap da gösterilir ve her alan ✓/✗ ile işaretlenir.
 
 Çalıştırma:
@@ -132,7 +132,7 @@ with gr.Blocks(title="Fişten Alan Çıkarımı") as demo:
         "Her şey bu bilgisayarda çalışır, görüntü dışarı gönderilmez.  \n"
         "Renkler: <span style='color:#d62728'>unvan</span> · <span style='color:#1f77b4'>tarih</span> · "
         "<span style='color:#2ca02c'>adres</span> · <span style='color:#ff7f0e'>toplam</span>. "
-        "_B (LayoutLMv3) ve C (Donut) eğitildikçe eklenecek._"
+        "_OCR kutuları A ve B için; C (Donut) OCR kullanmaz._"
     )
     with gr.Row():
         with gr.Column(scale=1):
