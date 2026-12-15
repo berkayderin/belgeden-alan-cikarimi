@@ -25,6 +25,8 @@
 | A · Tesseract + kurallar | 0,140 | 0,400 | 0,340 | **0,293** | 0,38 |
 | B · Tesseract + LayoutLMv3 | 0,140 | 0,100 | 0,160 | **0,133** | 0,49 |
 | C · Donut | 0,140 | 0,060 | 0,340 | **0,180** | 0,82 |
+| B · LayoutLMv3, Türkçe ince ayarlı | 0,260 | 0,400 | 0,340 | **0,333** | 0,49 |
+| C · Donut, Türkçe ince ayarlı | 0,420 | 0,740 | 0,880 | **0,680** | 0,82 |
 
 **Hata türleri (standart bölünme, dört alanın toplamı)**
 

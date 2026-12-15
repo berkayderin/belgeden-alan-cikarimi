@@ -22,6 +22,11 @@ METHODS = [
     ("layoutlmv3star_gt", "B* · hatasız OCR + LayoutLMv3"),
     ("donut", "C · Donut"),
 ]
+# Türkçe fişlerle ince ayarlı modeller (yalnızca TR-Fiş-50 tablosunda)
+TR_FT = [
+    ("layoutlmv3_tesseract", "B · LayoutLMv3, Türkçe ince ayarlı"),
+    ("donut", "C · Donut, Türkçe ince ayarlı"),
+]
 SPLITS = [("standard", "Standart bölünme"), ("template", "Şablon ayrık bölünme"),
           ("tr_fis", "TR-Fiş-50 (Türkçe, yalnızca test)")]
 ERRORS = [("bicim", "Biçim"), ("ocr", "OCR"), ("konum", "Konum"), ("eksik", "Eksik")]
@@ -49,8 +54,11 @@ def fmt(x):
 
 def accuracy_rows(split):
     rows = []
-    for stem, label in METHODS:
-        m = load(f"{stem}_{split}")
+    methods = [(stem, label, "") for stem, label in METHODS]
+    if split == "tr_fis":
+        methods += [(stem, label, "_ft") for stem, label in TR_FT]
+    for stem, label, ft in methods:
+        m = load(f"{stem}_{split}{ft}")
         if m is None:
             continue
         fields = FIELDS if split != "tr_fis" else ("company", "date", "total")

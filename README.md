@@ -119,13 +119,19 @@ LaTeX tabloları: `paper/tables/`.
 | B\* · hatasız OCR + LayoutLMv3 | 0,875 | 0,989 | 0,804 | 0,992 | **0,915** (0,901–0,928) | – |
 | C · Donut | 0,428 | 0,700 | 0,311 | 0,695 | **0,533** (0,499–0,568) | 0,82 |
 
-**TR-Fiş-50 (Türkçe, yalnızca test, n=50)**: modeller yalnızca SROIE'de (Malezya) eğitildi.
+**TR-Fiş-50 (Türkçe, yalnızca test, n=50)**: ilk üç satırda modeller yalnızca SROIE'de (Malezya) eğitildi.
 
 | Yöntem | company | date | total | ortalama |
 |---|---|---|---|---|
 | A · Tesseract + kurallar | 0,140 | 0,400 | 0,340 | **0,293** |
 | B · Tesseract + LayoutLMv3 | 0,140 | 0,100 | 0,160 | **0,133** |
 | C · Donut | 0,140 | 0,060 | 0,340 | **0,180** |
+| B · LayoutLMv3, Türkçe ince ayarlı | 0,260 | 0,400 | 0,340 | **0,333** |
+| C · Donut, Türkçe ince ayarlı | 0,420 | 0,740 | 0,880 | **0,680** |
+
+Türkçe ince ayar (plan dışı ek deney): SROIE modelleri, SCU-CENG'in kalan fişlerinden 660'ıyla
+(TR-Fiş-50'nin satıcıları hariç) ince ayarlandı: `python scripts/download_tr_fis.py --train`, sonra
+`bash scripts/colab_run.sh tr_fis` (Kaggle T4; fişler GitHub'dan iner, OCR önbelleği yerelden gelir).
 
 **Hata türleri (standart bölünme, dört alanın toplamı)**
 
@@ -159,6 +165,8 @@ Gözlemler:
 - **Donut düşük çözünürlüğe ve JPEG'e dayanıklı**, bulanıklığa üç yöntem de duyarlı.
 - **Türkçe fişlerde hepsi çöküyor**; Malezya fişleriyle eğitilen modeller kurallardan da kötü. Alan uyumu
   olmadan başka ülkenin fişine aktarım çalışmıyor.
+- **Türkçe ince ayar Donut'u 0,18 → 0,68'e çıkarıyor**, LayoutLMv3'ü yalnızca 0,13 → 0,33'e. LayoutLMv3
+  Tesseract'ın okuyabildiğiyle sınırlı: 150 değerin 92'si Türkçe OCR metninde hiç yok (tavan 0,39).
 
 Notlar:
 - Kurallar yalnızca standart bölünmenin **eğitim** fişlerine bakılarak ayarlandı. Şablon ayrık test kümesi bu
@@ -198,6 +206,8 @@ results/         metrikler, tablolar, grafikler, eğitim günlükleri
 - Kod: MIT.
 - SROIE: CC BY 2.0. LayoutLMv3 ağırlıkları: CC BY-NC-SA 4.0 (yalnızca ticari olmayan kullanım).
   Donut: MIT.
-- Bulut OCR ya da LLM API'si kullanılmaz. Türkçe fişler kişisel veri içerebileceği için buluta, sunucuya ve
-  depoya konmaz; yalnızca yerelde işlenir (KVKK).
+- Bulut OCR ya da LLM API'si kullanılmaz. Türkçe fişler kişisel veri içerebileceği için depoya ve demo
+  sunucusuna konmaz; sıfır atışlı testleri yerelde yapılır. Türkçe ince ayar Kaggle'da yapıldı, ancak fişler
+  orada doğrudan herkese açık kaynağından indirildi (yeni bir ifşa yok). Gerçek kişisel fişler yalnızca yerelde
+  işlenmeli (KVKK).
 - Sistem karar vermez; formu ön doldurur, onayı insan verir.

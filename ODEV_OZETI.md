@@ -156,7 +156,7 @@ _Son güncelleme: 15.12.2026_
 - [x] Tekrarlanabilirlik: `run_models.sh` (yerel) ve `colab_run.sh` (GPU) tek komutluk betikler
 - [x] GitHub: private depo https://github.com/berkayderin/belgeden-alan-cikarimi (hocayı davet etmek kaldı)
 - [ ] Hocayı depoya davet et (GitHub kullanıcı adı bekleniyor)
-- [~] **Ek deney (plan dışı, B1):** B ve C'yi SCU-CENG'in kalan ~1.000 fişiyle Türkçe ince ayar; TR-Fiş-50'de test (`colab_run.sh tr_fis`)
+- [x] **Ek deney (plan dışı, B1):** B ve C'yi SCU-CENG'in kalan ~1.000 fişiyle Türkçe ince ayar; TR-Fiş-50'de test (`colab_run.sh tr_fis`): Donut 0,18 → 0,68, LayoutLMv3 0,13 → 0,33
 - [ ] İsteğe bağlı: kendi topladığımız 50 fiş (maskeli, %20'si ikinci kişiyle etiketli): vizedeki sözün tam karşılığı
 
 ### Demo
@@ -168,16 +168,16 @@ _Son güncelleme: 15.12.2026_
 - [ ] Hetzner/Dokploy'a kurulum
 - [ ] KVKK: sunucu yurt dışında; demoda yalnızca SROIE ya da maskelenmiş fiş kullan
 
-### Makale (10–15 sayfa)
-- [ ] Vize raporu üzerine kur (aynı LaTeX şablonu)
-- [ ] Gerçek sonuç tabloları: alan başına doğruluk, hata türü dağılımı, süre
-- [ ] Normalizasyon öncesi/sonrası farkı (ör. total 0,493 → 0,651)
-- [ ] Şablon tekrarı bulgusu (%72,9) ve etiket hataları
-- [ ] Bozulma eğrileri, Türkçe sonuçları
-- [ ] H1–H4'ün doğrulanıp doğrulanmadığının tartışması
-- [ ] Sınırlılıklar: kuralların eğitim fişlerine bakılarak ayarlanması, şablon ayrık bölünmede A'nın iyimser skoru, etiket gürültüsü
-- [ ] Etik ve uyum
-- [ ] Yapay Zekâ Aracı Kullanım Beyanı (zorunlu)
+### Makale (10–15 sayfa): `paper/makale.tex` → `paper/makale.pdf` (12 sayfa, `tectonic makale.tex`)
+- [x] Vize raporu üzerine kur (aynı LaTeX şablonu)
+- [x] Gerçek sonuç tabloları: alan başına doğruluk, hata türü dağılımı, süre
+- [x] Normalizasyon öncesi/sonrası farkı (ör. total 0,493 → 0,651)
+- [x] Şablon tekrarı bulgusu (%72,9) ve etiket hataları
+- [x] Bozulma eğrileri, Türkçe sonuçları
+- [x] H1–H4'ün doğrulanıp doğrulanmadığının tartışması
+- [x] Sınırlılıklar: kuralların eğitim fişlerine bakılarak ayarlanması, şablon ayrık bölünmede A'nın iyimser skoru, etiket gürültüsü
+- [x] Etik ve uyum
+- [x] Yapay Zekâ Aracı Kullanım Beyanı (zorunlu)
 
 ### Savunma
 - [ ] Demo provası
