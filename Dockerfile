@@ -1,7 +1,8 @@
 # Demo imajı: Gradio arayüzü + Tesseract. Hetzner/Dokploy gibi bir sunucuda 7860 portundan açılır.
 #   docker build -t fis-demo .
 #   docker run -p 7860:7860 fis-demo
-# Eğitilmiş modeller (models/) imaja kopyalanır; yoksa yalnızca A yöntemi çalışır.
+# Eğitilmiş modeller depoda yok; sunucuda /app/models klasörüne bağlanır (Dokploy: Mounts).
+# models/ yoksa yalnızca A yöntemi çalışır.
 FROM python:3.12-slim
 
 RUN apt-get update \
@@ -14,7 +15,6 @@ RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/wh
 
 COPY src/ src/
 COPY app/ app/
-COPY models/ models/
 # Demo örnekleri: yalnızca açık lisanslı SROIE test fişleri (Türkçe fişler sunucuya konmaz)
 COPY data/demo/ data/sroie/test/
 
