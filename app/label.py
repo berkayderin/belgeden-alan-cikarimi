@@ -7,7 +7,7 @@
    1. etiketleyicinin cevaplarını görmez. Çıktı: data/own_fis/key2/<id>.json
 
 Önce: python scripts/prepare_own_fis.py
-Çalıştırma: python app/label.py
+Çalıştırma: python app/label.py   (belirli bir fiş: http://127.0.0.1:7861/?doc=own_004)
 """
 import json
 import sys
@@ -52,6 +52,13 @@ def load(mode, doc_id):
     status = f"{doc_id} · {done}/{len(ids_for(mode))} kaydedildi" + (" · bu fiş kayıtlı" if saved.exists() else "")
     editor = {"background": image, "layers": [], "composite": None}
     return editor, *[values.get(f, "") for f in FIELDS], draft["ocr"], status
+
+
+def open_doc(mode, doc_id, request: gr.Request):
+    """Adreste ?doc=own_004 varsa sayfa o fişle açılır."""
+    wanted = request.query_params.get("doc")
+    doc_id = wanted if wanted in ids_for(mode) else doc_id
+    return doc_id, *load(mode, doc_id)
 
 
 def copy_previous(mode, company, address):
@@ -112,7 +119,7 @@ with gr.Blocks(title="Fiş Etiketleme") as demo:
     outputs = [editor, *fields, ocr, status]
     mode.change(lambda m: gr.update(choices=choices(m), value=ids_for(m)[0]), mode, doc)
     doc.change(load, [mode, doc], outputs)
-    demo.load(load, [mode, doc], outputs)
+    demo.load(open_doc, [mode, doc], [doc, *outputs])
     copy.click(copy_previous, [mode, fields[0], fields[2]], [fields[0], fields[2]])
     btn.click(save, [mode, doc, editor, *fields], [doc, status])
 
