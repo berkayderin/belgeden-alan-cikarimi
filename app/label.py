@@ -60,10 +60,12 @@ def save(mode, doc_id, editor, *values):
     key = MODES[mode]
     if mode == "1. etiketleyici":
         # Fırça izleri görüntüye işlenir; maskeli görüntü orijinal boyutta kaydedilir
+        # Hiç boyanmadıysa composite boş gelebilir; bu yüzden katmanlar burada birleştirilir
         orig = Image.open(OWN / "orig" / f"{doc_id}.jpg")
-        img = editor["composite"].convert("RGB")
-        if img.size != orig.size:
-            img = img.resize(orig.size)
+        img = (editor.get("background") or orig).convert("RGBA").resize(orig.size)
+        for layer in editor.get("layers") or []:
+            img.alpha_composite(layer.convert("RGBA").resize(orig.size))
+        img = img.convert("RGB")
         (OWN / "img").mkdir(exist_ok=True)
         img.save(OWN / "img" / f"{doc_id}.jpg", quality=92)
     (OWN / key).mkdir(exist_ok=True)
