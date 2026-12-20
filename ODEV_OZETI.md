@@ -157,7 +157,7 @@ _Son güncelleme: 15.12.2026_
 - [x] GitHub: private depo https://github.com/berkayderin/belgeden-alan-cikarimi (hocayı davet etmek kaldı)
 - [ ] Hocayı depoya davet et (GitHub kullanıcı adı bekleniyor)
 - [x] **Ek deney (plan dışı, B1):** B ve C'yi SCU-CENG'in kalan ~1.000 fişiyle Türkçe ince ayar; TR-Fiş-50'de test (`colab_run.sh tr_fis`): Donut 0,18 → 0,68, LayoutLMv3 0,13 → 0,33
-- [ ] İsteğe bağlı: kendi topladığımız 50 fiş (maskeli, %20'si ikinci kişiyle etiketli): vizedeki sözün tam karşılığı
+- [ ] Kendi fişlerimiz: 43 fiş, hepsi tek mağazadan; "tek mağaza / az örnekle uyum" deneyi olarak kullanılacak (maskeli, 9'u ikinci kişiyle etiketli). Makalede vizedeki 50 farklı fişten sapma ve nedeni yazılacak
 
 ### Demo
 - [x] Gradio arayüzü (`app/app.py`): fiş yükle, alanlar tabloda, OCR kutuları renkli, süre, SROIE örneklerinde doğru cevap ve ✓/✗
