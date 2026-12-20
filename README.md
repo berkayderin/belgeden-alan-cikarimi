@@ -13,7 +13,7 @@ Aynı fiş üç farklı yoldan geçirilir ve alan başına karşılaştırılır
 | **B\* (kontrol)** | Veri setinin hatasız OCR'ı → LayoutLMv3 |
 | **C · Donut** | Görüntü → Donut → alan dizisi (OCR yok) |
 
-- **Makale (final, 13 sayfa):** [`paper/makale.pdf`](paper/makale.pdf) (kaynak: `paper/makale.tex`)
+- **Makale (final, 15 sayfa, MAKÜ Fen Bilimleri Enstitüsü Dergisi şablonu):** [`paper/makale.pdf`](paper/makale.pdf) (kaynak: `paper/makale.tex`)
 - **Canlı demo:** https://fis.berkayderin.com.tr (CPU sunucu,
   fiş başına ~30 sn)
 - Araştırma soruları, hipotezler ve plan: `ODEV_OZETI.md`

@@ -168,7 +168,7 @@ _Son güncelleme: 15.12.2026_
 - [x] Hetzner/Dokploy'a kurulum (https://fis.berkayderin.com.tr)
 - [x] KVKK: sunucu yurt dışında; demoda yalnızca SROIE ya da maskelenmiş fiş kullan
 
-### Makale (10–15 sayfa): `paper/makale.tex` → `paper/makale.pdf` (12 sayfa, `tectonic makale.tex`)
+### Makale (10–15 sayfa): `paper/makale.tex` → `paper/makale.pdf` (15 sayfa, MAKÜ FBE Dergisi şablonu: Arial 10 pt, 1,5 aralık, APA 7; `tectonic makale.tex`)
 - [x] Vize raporu üzerine kur (aynı LaTeX şablonu)
 - [x] Gerçek sonuç tabloları: alan başına doğruluk, hata türü dağılımı, süre
 - [x] Normalizasyon öncesi/sonrası farkı (ör. total 0,493 → 0,651)
