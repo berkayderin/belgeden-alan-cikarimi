@@ -7,7 +7,7 @@ data/own_fis/draft/own_001.json
     A yönteminin (Tesseract tur + kurallar) tahmini: etiketleme sayfasında ön doldurma
     ve "Ham OCR metni" için. Doğru cevap değildir; etiketleyici her alanı kontrol eder.
 data/own_fis/double.json
-    İkinci kişinin de etiketleyeceği fişler: %20, tohum 42.
+    İkinci etiketlemede kullanılacak fişler: %20, tohum 42.
 
 Kullanım:
     python scripts/prepare_own_fis.py
@@ -45,7 +45,11 @@ def main():
             draft.write_text(json.dumps({"pred": extract(words), "ocr": " ".join(w["text"] for w in words)},
                                         ensure_ascii=False, indent=1))
         print(f"{doc_id} <- {raw.name}", flush=True)
-    double = sorted(random.Random(SEED).sample(ids, round(len(ids) * 0.2)))
+    # İlk rastgele seçim kullanılmadı (kullanıcı başka fişler istedi); yeni seçim onun dışındakilerden
+    rng = random.Random(SEED)
+    k = round(len(ids) * 0.2)
+    first = set(rng.sample(ids, k))
+    double = sorted(rng.sample([i for i in ids if i not in first], k))
     (OUT / "double.json").write_text(json.dumps(double, indent=1))
     print(f"{len(ids)} fiş hazır; ikinci etiketleyici: {len(double)} fiş")
 
