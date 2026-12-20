@@ -26,24 +26,28 @@ def evaluate(pred_path):
     errors = {f: Counter() for f in FIELDS}
     for r in rows:
         gold = load_gold(r["id"])
-        s = score_doc(r["pred"], gold)
+        s = score_doc(r["pred"], {f: gold.get(f) or "" for f in FIELDS})
         for f in FIELDS:
+            if gold.get(f) is None:  # fişte basılı değil (ör. own_031'in tarihi): puanlanmaz
+                for k in per_field[f]:
+                    per_field[f][k].append(np.nan)
+                continue
             for k, v in s[f].items():
                 per_field[f][k].append(v)
             errors[f][error_type(f, r["pred"].get(f, ""), gold.get(f, ""), r.get("ocr_text"))] += 1
 
     report = {"file": str(pred_path), "n": len(rows), "fields": {}}
     for f in FIELDS:
-        ex = per_field[f]["exact"]
+        ex = [v for v in per_field[f]["exact"] if not np.isnan(v)]
         lo, hi = bootstrap_ci(ex)
         report["fields"][f] = {
-            "exact_raw": float(np.mean(per_field[f]["exact_raw"])),
+            "exact_raw": float(np.nanmean(per_field[f]["exact_raw"])),
             "exact": float(np.mean(ex)),
             "exact_ci95": [lo, hi],
-            "sim": float(np.mean(per_field[f]["sim"])),
+            "sim": float(np.nanmean(per_field[f]["sim"])),
             "errors": {k: errors[f][k] for k in ERROR_TYPES},
         }
-    doc_mean = np.mean([[per_field[f]["exact"][i] for f in FIELDS] for i in range(len(rows))], axis=1)
+    doc_mean = np.nanmean([[per_field[f]["exact"][i] for f in FIELDS] for i in range(len(rows))], axis=1)
     report["mean_exact"] = float(doc_mean.mean())
     report["mean_exact_ci95"] = list(bootstrap_ci(doc_mean))
     secs = [r["seconds"] for r in rows if "seconds" in r]

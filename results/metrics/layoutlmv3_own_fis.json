@@ -1,0 +1,76 @@
+{
+ "file": "results/preds/layoutlmv3_own_fis.jsonl",
+ "n": 43,
+ "fields": {
+  "company": {
+   "exact_raw": 0.0,
+   "exact": 0.0,
+   "exact_ci95": [
+    0.0,
+    0.0
+   ],
+   "sim": 0.0,
+   "errors": {
+    "dogru": 0,
+    "bicim": 0,
+    "ocr": 29,
+    "konum": 0,
+    "eksik": 14
+   }
+  },
+  "date": {
+   "exact_raw": 0.09523809523809523,
+   "exact": 0.09523809523809523,
+   "exact_ci95": [
+    0.023809523809523808,
+    0.19047619047619047
+   ],
+   "sim": 0.09523809523809523,
+   "errors": {
+    "dogru": 4,
+    "bicim": 0,
+    "ocr": 6,
+    "konum": 0,
+    "eksik": 32
+   }
+  },
+  "address": {
+   "exact_raw": 0.0,
+   "exact": 0.0,
+   "exact_ci95": [
+    0.0,
+    0.0
+   ],
+   "sim": 0.0452431289640592,
+   "errors": {
+    "dogru": 0,
+    "bicim": 0,
+    "ocr": 43,
+    "konum": 0,
+    "eksik": 0
+   }
+  },
+  "total": {
+   "exact_raw": 0.06976744186046512,
+   "exact": 0.4418604651162791,
+   "exact_ci95": [
+    0.3023255813953488,
+    0.5813953488372093
+   ],
+   "sim": 0.5,
+   "errors": {
+    "dogru": 3,
+    "bicim": 16,
+    "ocr": 3,
+    "konum": 3,
+    "eksik": 18
+   }
+  }
+ },
+ "mean_exact": 0.13565891472868216,
+ "mean_exact_ci95": [
+  0.09883720930232558,
+  0.17248062015503873
+ ],
+ "seconds_per_doc": 0.5423854691095563
+}

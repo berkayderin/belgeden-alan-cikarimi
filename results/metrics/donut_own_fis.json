@@ -1,0 +1,76 @@
+{
+ "file": "results/preds/donut_own_fis.jsonl",
+ "n": 43,
+ "fields": {
+  "company": {
+   "exact_raw": 0.0,
+   "exact": 0.0,
+   "exact_ci95": [
+    0.0,
+    0.0
+   ],
+   "sim": 0.447506434598499,
+   "errors": {
+    "dogru": 0,
+    "bicim": 0,
+    "ocr": 0,
+    "konum": 43,
+    "eksik": 0
+   }
+  },
+  "date": {
+   "exact_raw": 0.0,
+   "exact": 0.0,
+   "exact_ci95": [
+    0.0,
+    0.0
+   ],
+   "sim": 0.726190476190476,
+   "errors": {
+    "dogru": 0,
+    "bicim": 0,
+    "ocr": 0,
+    "konum": 34,
+    "eksik": 8
+   }
+  },
+  "address": {
+   "exact_raw": 0.0,
+   "exact": 0.0,
+   "exact_ci95": [
+    0.0,
+    0.0
+   ],
+   "sim": 0.13391382641053548,
+   "errors": {
+    "dogru": 0,
+    "bicim": 0,
+    "ocr": 0,
+    "konum": 36,
+    "eksik": 7
+   }
+  },
+  "total": {
+   "exact_raw": 0.23255813953488372,
+   "exact": 0.627906976744186,
+   "exact_ci95": [
+    0.4883720930232558,
+    0.7674418604651163
+   ],
+   "sim": 0.7828349944629015,
+   "errors": {
+    "dogru": 10,
+    "bicim": 17,
+    "ocr": 0,
+    "konum": 12,
+    "eksik": 4
+   }
+  }
+ },
+ "mean_exact": 0.1569767441860465,
+ "mean_exact_ci95": [
+  0.12209302325581395,
+  0.19186046511627908
+ ],
+ "seconds_per_doc": 0.910164745113011
+}
