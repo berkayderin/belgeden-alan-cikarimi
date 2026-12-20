@@ -13,8 +13,8 @@ Aynı fiş üç farklı yoldan geçirilir ve alan başına karşılaştırılır
 | **B\* (kontrol)** | Veri setinin hatasız OCR'ı → LayoutLMv3 |
 | **C · Donut** | Görüntü → Donut → alan dizisi (OCR yok) |
 
-- **Makale (final, 12 sayfa):** [`paper/makale.pdf`](paper/makale.pdf) (kaynak: `paper/makale.tex`)
-- **Canlı demo:** http://fisalancikarimi-demo-vsr8mz-22eb3a-91-98-193-32.sslip.io (yalnızca `http://`; CPU sunucu,
+- **Makale (final, 13 sayfa):** [`paper/makale.pdf`](paper/makale.pdf) (kaynak: `paper/makale.tex`)
+- **Canlı demo:** https://fis.berkayderin.com.tr (CPU sunucu,
   fiş başına ~30 sn)
 - Araştırma soruları, hipotezler ve plan: `ODEV_OZETI.md`
 
