@@ -165,8 +165,8 @@ _Son güncelleme: 15.12.2026_
 - [x] B ve C arayüzde sütun olarak (`load_methods`)
 - [ ] Türkçe mod: dil seçimi (Tesseract tur) ve Türkçe ince ayarlı modeller (yalnızca yerelde)
 - [x] Dockerfile (Tesseract dahil, port 7860)
-- [ ] Hetzner/Dokploy'a kurulum
-- [ ] KVKK: sunucu yurt dışında; demoda yalnızca SROIE ya da maskelenmiş fiş kullan
+- [x] Hetzner/Dokploy'a kurulum (http://fisalancikarimi-demo-vsr8mz-22eb3a-91-98-193-32.sslip.io)
+- [x] KVKK: sunucu yurt dışında; demoda yalnızca SROIE ya da maskelenmiş fiş kullan
 
 ### Makale (10–15 sayfa): `paper/makale.tex` → `paper/makale.pdf` (12 sayfa, `tectonic makale.tex`)
 - [x] Vize raporu üzerine kur (aynı LaTeX şablonu)
