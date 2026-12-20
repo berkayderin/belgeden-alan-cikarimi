@@ -8,6 +8,7 @@ __pycache__/
 data/sroie/
 data/ocr/
 data/tr_fis/
+data/own_fis/
 models/
 results/preds/
 

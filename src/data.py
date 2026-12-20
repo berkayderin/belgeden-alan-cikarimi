@@ -11,9 +11,10 @@ SEED = 42
 
 
 def _folder(doc_id):
-    # doc_id "train_012" ya da "test_045": klasör adı ön ekten gelir; "tr_1150": TR-Fiş-50
+    # doc_id "train_012" ya da "test_045": klasör adı ön ekten gelir; "tr_1150": TR-Fiş-50,
+    # "own_001": kendi topladığımız fişler
     prefix = doc_id.split("_")[0]
-    return DATA / "tr_fis" if prefix == "tr" else SROIE / prefix
+    return {"tr": DATA / "tr_fis", "own": DATA / "own_fis"}.get(prefix, SROIE / prefix)
 
 
 def image_path(doc_id):
