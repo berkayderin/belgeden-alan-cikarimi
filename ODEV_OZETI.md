@@ -155,7 +155,7 @@ _Son güncelleme: 15.12.2026_
 - [x] TR-Fiş-50: SCU-CENG/Receipt-Dataset'ten 50 gerçek fiş (seed=42), Türkçe Tesseract; A, B, C test edildi (yerelde)
 - [x] Tekrarlanabilirlik: `run_models.sh` (yerel) ve `colab_run.sh` (GPU) tek komutluk betikler
 - [x] GitHub: private depo https://github.com/berkayderin/belgeden-alan-cikarimi (hocayı davet etmek kaldı)
-- [ ] Hocayı depoya davet et (GitHub kullanıcı adı bekleniyor)
+- [x] Depo herkese açık (davet gerekmiyor): https://github.com/berkayderin/belgeden-alan-cikarimi
 - [x] **Ek deney (plan dışı, B1):** B ve C'yi SCU-CENG'in kalan ~1.000 fişiyle Türkçe ince ayar; TR-Fiş-50'de test (`colab_run.sh tr_fis`): Donut 0,18 → 0,68, LayoutLMv3 0,13 → 0,33
 - [x] Kendi fişlerimiz (TM-43, makale §5.6): 43 fiş, hepsi tek mağazadan; SROIE modelleriyle sınandı (A 0,490, B 0,136, C 0,157). Maskelenmedi, yalnızca yerelde; 9 fiş ikinci kişiyle etiketli (36/36). Vizedeki 50 farklı fişten sapma makalede yazıldı
 
