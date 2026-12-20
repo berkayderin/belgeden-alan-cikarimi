@@ -27,8 +27,14 @@ TR_FT = [
     ("layoutlmv3_tesseract", "B · LayoutLMv3, Türkçe ince ayarlı"),
     ("donut", "C · Donut, Türkçe ince ayarlı"),
 ]
+# Kendi topladığımız tek mağaza fişleri: SROIE'de eğitilmiş modeller, Türkçe OCR (run_own_fis.py)
+OWN = [
+    ("rules_own_fis", "A · Tesseract + kurallar"),
+    ("layoutlmv3_own_fis", "B · Tesseract + LayoutLMv3"),
+    ("donut_own_fis", "C · Donut"),
+]
 SPLITS = [("standard", "Standart bölünme"), ("template", "Şablon ayrık bölünme"),
-          ("tr_fis", "TR-Fiş-50 (Türkçe, yalnızca test)")]
+          ("tr_fis", "TR-Fiş-50 (Türkçe, yalnızca test)"), ("own_fis", "TM-43 (tek mağaza, kendi fişlerimiz)")]
 ERRORS = [("bicim", "Biçim"), ("ocr", "OCR"), ("konum", "Konum"), ("eksik", "Eksik")]
 
 
@@ -54,18 +60,25 @@ def fmt(x):
 
 def accuracy_rows(split):
     rows = []
-    methods = [(stem, label, "") for stem, label in METHODS]
+    if split == "own_fis":
+        methods = [(stem, label, "") for stem, label in OWN]
+    else:
+        methods = [(f"{stem}_{split}", label, stem) for stem, label in METHODS]
     if split == "tr_fis":
-        methods += [(stem, label, "_ft") for stem, label in TR_FT]
-    for stem, label, ft in methods:
-        m = load(f"{stem}_{split}{ft}")
+        methods += [(f"{stem}_{split}_ft", label, stem) for stem, label in TR_FT]
+    for name, label, timing_stem in methods:
+        m = load(name)
         if m is None:
             continue
         fields = FIELDS if split != "tr_fis" else ("company", "date", "total")
         vals = [m["fields"][f]["exact"] for f in fields]
-        mean = sum(vals) / len(vals)
-        lo, hi = m["mean_exact_ci95"] if split != "tr_fis" else (None, None)
-        rows.append((label, fields, vals, mean, (lo, hi), timing(stem), m["n"]))
+        if split == "tr_fis":
+            mean, (lo, hi) = sum(vals) / len(vals), (None, None)
+        else:
+            # fiş başına ortalama; basılı olmayan alan (ör. TM-43'te bir tarih) sayılmaz
+            mean, (lo, hi) = m["mean_exact"], m["mean_exact_ci95"]
+        secs = m["seconds_per_doc"] if split == "own_fis" else timing(timing_stem)
+        rows.append((label, fields, vals, mean, (lo, hi), secs, m["n"]))
     return rows
 
 
@@ -112,7 +125,7 @@ def latex():
         ]
         best = [max(r[2][i] for r in rows) for i in range(len(fields))]
         for label, _, vals, mean, (lo, hi), secs, _ in rows:
-            cells = [f"\\textbf{{{fmt(v)}}}" if v == b else fmt(v) for v, b in zip(vals, best)]
+            cells = [f"\\textbf{{{fmt(v)}}}" if v == b and b > 0 else fmt(v) for v, b in zip(vals, best)]
             ci = f" \\scriptsize({fmt(lo)}--{fmt(hi)})" if lo is not None else ""
             lines.append(label.replace("*", "$^*$").replace("·", "--") + " & " + " & ".join(cells)
                          + f" & {fmt(mean)}{ci} & {secs_fmt(secs)} \\\\")

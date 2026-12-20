@@ -80,6 +80,10 @@ Docker: `docker build -t fis-demo . && docker run -p 7860:7860 fis-demo` (yalnı
 - **TR-Fiş-50**: [SCU-CENG/Receipt-Dataset](https://github.com/SCU-CENG/Receipt-Dataset) içinden
   `seed=42` ile seçilen 50 gerçek Türkçe fiş (commit `f88a3cbf`). Yalnızca test için; alanlar company, date,
   total (adres etiketi yok). `python scripts/download_tr_fis.py` ile iner, depoya konmaz.
+- **TM-43**: kendi topladığımız 43 Türkçe fiş, hepsi tek mağazadan (tek şablon). Görüntüler maskelenmedi ve
+  bilgisayar dışına çıkmaz (depoda, sunucuda, bulutta yok); depoda yalnızca toplu skorlar var. Hazırlık
+  `scripts/prepare_own_fis.py` (döndürme, küçültme, EXIF silme), etiketleme yerel `app/label.py`
+  (9 fiş ikinci kişiyle, uyum 36/36), çalıştırma `scripts/run_own_fis.py`.
 
 ## Değerlendirme
 
@@ -132,6 +136,15 @@ LaTeX tabloları: `paper/tables/`.
 Türkçe ince ayar (plan dışı ek deney): SROIE modelleri, SCU-CENG'in kalan fişlerinden 660'ıyla
 (TR-Fiş-50'nin satıcıları hariç) ince ayarlandı: `python scripts/download_tr_fis.py --train`, sonra
 `bash scripts/colab_run.sh tr_fis` (Kaggle T4; fişler GitHub'dan iner, OCR önbelleği yerelden gelir).
+
+**TM-43 (kendi fişlerimiz, tek mağaza, n=43)**: SROIE modelleri, Türkçe OCR. Genel Türkçe başarım değil,
+tek şablondaki başarım.
+
+| Yöntem | company | date | address | total | ortalama |
+|---|---|---|---|---|---|
+| A · Tesseract + kurallar | 0,233 | 0,857 | 0,000 | 0,884 | **0,490** |
+| B · Tesseract + LayoutLMv3 | 0,000 | 0,095 | 0,000 | 0,442 | **0,136** |
+| C · Donut | 0,000 | 0,000 | 0,000 | 0,628 | **0,157** |
 
 **Hata türleri (standart bölünme, dört alanın toplamı)**
 

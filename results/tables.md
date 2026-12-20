@@ -28,6 +28,14 @@
 | B · LayoutLMv3, Türkçe ince ayarlı | 0,260 | 0,400 | 0,340 | **0,333** | 0,49 |
 | C · Donut, Türkçe ince ayarlı | 0,420 | 0,740 | 0,880 | **0,680** | 0,82 |
 
+**TM-43 (tek mağaza, kendi fişlerimiz) (n=43)**
+
+| Yöntem | company | date | address | total | ortalama | sn/fiş |
+|---|---|---|---|---|---|---|
+| A · Tesseract + kurallar | 0,233 | 0,857 | 0,000 | 0,884 | **0,490** (0,442–0,541) | 0,43 |
+| B · Tesseract + LayoutLMv3 | 0,000 | 0,095 | 0,000 | 0,442 | **0,136** (0,099–0,172) | 0,54 |
+| C · Donut | 0,000 | 0,000 | 0,000 | 0,628 | **0,157** (0,122–0,192) | 0,91 |
+
 **Hata türleri (standart bölünme, dört alanın toplamı)**
 
 | Yöntem | Biçim | OCR | Konum | Eksik |
