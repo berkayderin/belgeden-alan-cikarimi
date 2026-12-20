@@ -54,6 +54,15 @@ def load(mode, doc_id):
     return editor, *[values.get(f, "") for f in FIELDS], draft["ocr"], status
 
 
+def copy_previous(mode, company, address):
+    """Unvan ve adresi bu etiketleyicinin en son kaydettiği fişten alır (öbür etiketleyiciye bakmaz)."""
+    saved = sorted((OWN / MODES[mode]).glob("own_*.json"), key=lambda p: p.stat().st_mtime)
+    if not saved:
+        return company, address
+    last = json.loads(saved[-1].read_text())
+    return last.get("company", company), last.get("address", address)
+
+
 def save(mode, doc_id, editor, *values):
     if doc_id is None:
         return gr.update(), "Önce bir fiş seçin."
@@ -95,6 +104,7 @@ with gr.Blocks(title="Fiş Etiketleme") as demo:
                                     transforms=(), layers=False, sources=())
         with gr.Column(scale=2):
             fields = [gr.Textbox(label=f, lines=3 if f == "address" else 1) for f in FIELDS]
+            copy = gr.Button("Unvan ve adresi önceki fişten al")
             btn = gr.Button("Kaydet ve sonrakine geç", variant="primary")
             with gr.Accordion("Ham OCR metni (adresi buradan kopyalayabilirsin)", open=True):
                 ocr = gr.Textbox(lines=12, show_label=False)
@@ -103,6 +113,7 @@ with gr.Blocks(title="Fiş Etiketleme") as demo:
     mode.change(lambda m: gr.update(choices=choices(m), value=ids_for(m)[0]), mode, doc)
     doc.change(load, [mode, doc], outputs)
     demo.load(load, [mode, doc], outputs)
+    copy.click(copy_previous, [mode, fields[0], fields[2]], [fields[0], fields[2]])
     btn.click(save, [mode, doc, editor, *fields], [doc, status])
 
 
