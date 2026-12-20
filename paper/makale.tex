@@ -354,9 +354,9 @@ Gelecek çalışmalar için üç yön önerilir: (i) TM-43’ün farklı mağaza
 \section{ETİK VE UYUM}
 \textbf{Kişisel veri.} Fişler ad, telefon, kart numarasının son haneleri ve satın alma geçmişi gibi kişisel veriler içerebilir; Türkiye’de bu verilerin işlenmesi 6698 sayılı KVKK kapsamındadır (Kişisel Verilerin Korunması Kanunu, 2016). SROIE ve TR-Fiş-50 herkese açık veri setleridir. TM-43 ise yazarın kendi alışveriş fişleridir ve kasiyer adı ya da kart numarasının bir kısmı gibi bilgiler içerebilir. Bu fişler maskelenmediği için hiçbir aşamada yerel bilgisayardan çıkarılmamıştır: bulut GPU’suna, kod deposuna ve demo sunucusuna yüklenmemiş, makalede görüntüleri gösterilmemiş ve mağaza adı verilmemiştir. TR-Fiş-50 fişleri de temkinli bir varsayımla kişisel veri gibi ele alınmış; sıfır atışlı testleri yalnızca yerelde yapılmış, görüntüleri ve tahminleri depoya ve demo sunucusuna konmamıştır. Depoda yalnızca toplu skorlar bulunur.
 
-\textbf{Yurt dışına aktarım ve bulut servisleri.} KVKK’nın 2024’te değişen 9. maddesi yurt dışına aktarımı yeterlilik kararı veya uygun güvencelere bağlar (Kişisel Verilerin Korunması Kanunu, 2016; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Yönetmelik, 2024). Bu nedenle hiçbir aşamada bulut OCR ya da büyük dil modeli API’si kullanılmamıştır; bütün çıkarım yerelde çalışan modellerle yapılır. Bulut GPU’sunda (Kaggle) yalnızca herkese açık veriler işlenmiştir: SROIE ve Türkçe ince ayar için SCU-CENG fişleri. Türkçe fişler bulut ortamına özel bir paket olarak yüklenmemiş, eğitim sırasında doğrudan herkese açık kaynağından indirilmiştir; yeni bir ifşa oluşturmaz. Gerçek kullanımda kişisel fişlerin yalnızca yerelde işlenmesi gerekir. Demo yerelde çalışır ve yüklenen görüntüyü dışarı göndermez; sunucuda yayımlanan sürümde yalnızca SROIE örnekleri bulunur.
+\textbf{Yurt dışına aktarım ve bulut servisleri.} KVKK’nın 2024’te değişen 9. maddesi yurt dışına aktarımı yeterlilik kararı veya uygun güvencelere bağlar (Kişisel Verilerin Korunması Kanunu, 2016; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik, 2024). Bu nedenle hiçbir aşamada bulut OCR ya da büyük dil modeli API’si kullanılmamıştır; bütün çıkarım yerelde çalışan modellerle yapılır. Bulut GPU’sunda (Kaggle) yalnızca herkese açık veriler işlenmiştir: SROIE ve Türkçe ince ayar için SCU-CENG fişleri. Türkçe fişler bulut ortamına özel bir paket olarak yüklenmemiş, eğitim sırasında doğrudan herkese açık kaynağından indirilmiştir; yeni bir ifşa oluşturmaz. Gerçek kullanımda kişisel fişlerin yalnızca yerelde işlenmesi gerekir. Demo yerelde çalışır ve yüklenen görüntüyü dışarı göndermez; sunucuda yayımlanan sürümde yalnızca SROIE örnekleri bulunur.
 
-\textbf{Lisanslar.} Kod MIT lisanslıdır. SROIE CC BY 2.0, SCU-CENG veri seti MIT lisanslıdır. Donut kodu ve ağırlıkları MIT lisanslıdır; LayoutLMv3 ağırlıkları ise CC BY-NC-SA 4.0 ile yalnızca ticari olmayan kullanıma açıktır (Schmid, t.y.). Ürünleştirme hâlinde B yolunda lisansı uygun bir model seçilmesi gerekir.
+\textbf{Lisanslar.} Kod MIT lisanslıdır. SROIE CC BY 2.0, SCU-CENG veri seti MIT lisanslıdır. Donut kodu ve ağırlıkları MIT lisanslıdır; LayoutLMv3 ağırlıkları ise CC BY-NC-SA 4.0 ile yalnızca ticari olmayan kullanıma açıktır (Microsoft, t.y.). Ürünleştirme hâlinde B yolunda lisansı uygun bir model seçilmesi gerekir.
 
 \textbf{Kullanım riskleri.} En iyi koşulda bile dört alandan birinde yanlış değer üretilmektedir; Türkçe fişlerde bu oran çok daha yüksektir. Yanlış okunan bir tutar hatalı ödeme veya beyana yol açabilir. Sistem bu yüzden karar verici değil, insan onayına sunulan bir ön doldurma aracı olarak tasarlanmıştır; demo her alanın kaynağını görüntü üzerinde renkli kutuyla göstererek kullanıcının kontrolünü kolaylaştırır. Sahte belge üretimini kolaylaştıracak bir bileşen geliştirilmemiştir.
 
@@ -392,41 +392,41 @@ Devlin, J., Chang, M.-W., Lee, K., \& Toutanova, K. (2019). BERT: Pre-training o
 
 Hong, T., Kim, D., Ji, M., Hwang, W., Nam, D., \& Park, S. (2022). BROS: A pre-trained language model focusing on text and layout for better key information extraction from documents. \textit{Proceedings of the AAAI Conference on Artificial Intelligence, 36}(10), 10767–10775. \url{https://doi.org/10.1609/aaai.v36i10.21322}
 
-Huang, Y., Lv, T., Cui, L., Lu, Y., \& Wei, F. (2022). LayoutLMv3: Pre-training for document AI with unified text and image masking. In \textit{Proceedings of the 30th ACM International Conference on Multimedia (MM ’22)}. \url{https://doi.org/10.1145/3503161.3548112}
+Huang, Y., Lv, T., Cui, L., Lu, Y., \& Wei, F. (2022). LayoutLMv3: Pre-training for document AI with unified text and image masking. In \textit{Proceedings of the 30th ACM International Conference on Multimedia (MM ’22)} (pp. 4083–4091). \url{https://doi.org/10.1145/3503161.3548112}
 
 Huang, Z., Chen, K., He, J., Bai, X., Karatzas, D., Lu, S., \& Jawahar, C. V. (2019). ICDAR2019 competition on scanned receipt OCR and information extraction. In \textit{Proceedings of the International Conference on Document Analysis and Recognition (ICDAR)} (pp. 1516–1520). \url{https://doi.org/10.1109/ICDAR.2019.00244}
 
-Hwang, W., Kim, S., Yim, J., Seo, M., Park, S., Park, S., Lee, J., Lee, B., \& Lee, H. (2019). Post-OCR parsing: Building simple and robust parser via BIO tagging. \textit{Workshop on Document Intelligence at NeurIPS 2019}.
+Hwang, W., Kim, S., Seo, M., Yim, J., Park, S., Park, S., Lee, J., Lee, B., \& Lee, H. (2019). Post-OCR parsing: Building simple and robust parser via BIO tagging. \textit{Workshop on Document Intelligence at NeurIPS 2019}.
 
-Jaume, G., Ekenel, H. K., \& Thiran, J.-P. (2019). FUNSD: A dataset for form understanding in noisy scanned documents. In \textit{Proceedings of the ICDAR Workshops (ICDARW)}.
+Jaume, G., Ekenel, H. K., \& Thiran, J.-P. (2019). FUNSD: A dataset for form understanding in noisy scanned documents. In \textit{Proceedings of the ICDAR Workshops (ICDARW)} (pp. 1–6). \url{https://doi.org/10.1109/ICDARW.2019.10029}
 
-Kim, G., Hong, T., Yim, M., Nam, J., Park, J., Yim, J., Hwang, W., Yun, S., Han, D., \& Park, S. (2022). OCR-free document understanding transformer. In \textit{Proceedings of the European Conference on Computer Vision (ECCV)}. \url{https://doi.org/10.1007/978-3-031-19815-1_29}
+Kim, G., Hong, T., Yim, M., Nam, J., Park, J., Yim, J., Hwang, W., Yun, S., Han, D., \& Park, S. (2022). OCR-free document understanding transformer. In \textit{Proceedings of the European Conference on Computer Vision (ECCV)} (pp. 498–517). Springer. \url{https://doi.org/10.1007/978-3-031-19815-1_29}
 
 Kişisel Verilerin Korunması Kanunu. (2016). \textit{6698 sayılı Kanun} (Resmî Gazete, Sayı: 29677, 07.04.2016; 9. madde 7499 sayılı Kanun ile değişik, yürürlük 01.06.2024). \url{https://aile.gov.tr/kvkk/mevzuat/}
 
 Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik. (2024). \textit{Resmî Gazete}, Sayı: 32598, 10.07.2024.
 
-Laatiri, S., Ratnamogan, P., Tang, J., Lam, L., Vanhuffel, W., \& Caspani, F. (2023). Information redundancy and biases in public document information extraction benchmarks. In \textit{Proceedings of the International Conference on Document Analysis and Recognition (ICDAR)}. \url{https://arxiv.org/abs/2304.14936}
+Laatiri, S., Ratnamogan, P., Tang, J., Lam, L., Vanhuffel, W., \& Caspani, F. (2023). Information redundancy and biases in public document information extraction benchmarks. In \textit{Proceedings of the International Conference on Document Analysis and Recognition (ICDAR)} (pp. 280–294). Springer. \url{https://doi.org/10.1007/978-3-031-41682-8_18}
+
+Microsoft. (t.y.). \textit{microsoft/layoutlmv3-base} [Hugging Face model kartı, lisans: CC BY-NC-SA 4.0]. Erişim tarihi 20.12.2026. \url{https://huggingface.co/microsoft/layoutlmv3-base}
 
 Park, S., Shin, S., Lee, B., Lee, J., Surh, J., Seo, M., \& Lee, H. (2019). CORD: A consolidated receipt dataset for post-OCR parsing. \textit{Workshop on Document Intelligence at NeurIPS 2019}.
 
-Perot, V., vd. (2024). LMDX: Language model-based document information extraction and localization. In \textit{Findings of the Association for Computational Linguistics: ACL 2024} (pp. 15140–15168). \url{https://arxiv.org/abs/2309.10952}
+Perot, V., Kang, K., Luisier, F., Su, G., Sun, X., Boppana, R. S., Wang, Z., Wang, Z., Mu, J., Zhang, H., Lee, C.-Y., \& Hua, N. (2024). LMDX: Language model-based document information extraction and localization. In \textit{Findings of the Association for Computational Linguistics: ACL 2024} (pp. 15140–15168). \url{https://doi.org/10.18653/v1/2024.findings-acl.899}
 
 rth. (t.y.). \textit{sroie-2019-v2} [Hugging Face veri seti, commit ede4bd3c]. Erişim tarihi 14.12.2026. \url{https://huggingface.co/datasets/rth/sroie-2019-v2}
 
-Schmid, P. (t.y.). \textit{Document AI: Fine-tuning Donut for document-parsing using Hugging Face Transformers} [Blog yazısı]. Erişim tarihi 25.10.2026. \url{https://www.philschmid.de/fine-tuning-donut}
-
 SCU-CENG. (t.y.). \textit{Receipt-Dataset: Türkçe fiş görüntüleri ve bilgi çıkarımı etiketleri} [GitHub deposu, commit f88a3cbf]. Erişim tarihi 14.12.2026. \url{https://github.com/SCU-CENG/Receipt-Dataset}
 
-Smith, R. (2007). An overview of the Tesseract OCR engine. In \textit{Proceedings of the 9th International Conference on Document Analysis and Recognition (ICDAR)} (pp. 629–633). IEEE Computer Society.
+Smith, R. (2007). An overview of the Tesseract OCR engine. In \textit{Proceedings of the 9th International Conference on Document Analysis and Recognition (ICDAR)} (pp. 629–633). IEEE Computer Society. \url{https://doi.org/10.1109/ICDAR.2007.4376991}
 
-Wang, J., Jin, L., \& Ding, K. (2022). LiLT: A simple yet effective language-independent layout transformer for structured document understanding. In \textit{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL)}.
+Wang, J., Jin, L., \& Ding, K. (2022). LiLT: A simple yet effective language-independent layout transformer for structured document understanding. In \textit{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL)} (pp. 7747–7757). \url{https://doi.org/10.18653/v1/2022.acl-long.534}
 
 Xu, Y., Li, M., Cui, L., Huang, S., Wei, F., \& Zhou, M. (2020). LayoutLM: Pre-training of text and layout for document image understanding. In \textit{Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining} (pp. 1192–1200). \url{https://doi.org/10.1145/3394486.3403172}
 
-Xu, Y., Lv, T., Cui, L., Wang, G., Lu, Y., Florencio, D., Zhang, C., \& Wei, F. (2022). XFUND: A benchmark dataset for multilingual visually rich form understanding. In \textit{Findings of the Association for Computational Linguistics: ACL 2022} (pp. 3214–3224). \url{https://aclanthology.org/2022.findings-acl.253}
+Xu, Y., Lv, T., Cui, L., Wang, G., Lu, Y., Florencio, D., Zhang, C., \& Wei, F. (2022). XFUND: A benchmark dataset for multilingual visually rich form understanding. In \textit{Findings of the Association for Computational Linguistics: ACL 2022} (pp. 3214–3224). \url{https://doi.org/10.18653/v1/2022.findings-acl.253}
 
-Xu, Y., vd. (2021). LayoutLMv2: Multi-modal pre-training for visually-rich document understanding. In \textit{Proceedings of ACL-IJCNLP 2021} (pp. 2579–2591). \url{https://doi.org/10.18653/v1/2021.acl-long.201}
+Xu, Y., Xu, Y., Lv, T., Cui, L., Wei, F., Wang, G., Lu, Y., Florencio, D., Zhang, C., Che, W., Zhang, M., \& Zhou, L. (2021). LayoutLMv2: Multi-modal pre-training for visually-rich document understanding. In \textit{Proceedings of ACL-IJCNLP 2021} (pp. 2579–2591). \url{https://doi.org/10.18653/v1/2021.acl-long.201}
 
 Zhang, N., Yang, S., \& Xiu, S. (2019). \textit{ICDAR 2019 Robust Reading Challenge on Scanned Receipts OCR and Information Extraction} [GitHub deposu]. Erişim tarihi 25.10.2026. \url{https://github.com/zzzDavid/ICDAR-2019-SROIE}
 
