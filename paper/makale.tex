@@ -38,7 +38,7 @@
 % 1,5 satır aralığı, iki yana yaslı, paragraf girintisi yok, paragraflar arasında boşluk
 \setstretch{1.35}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5\baselineskip}
+\setlength{\parskip}{0.4\baselineskip}
 
 % Tablo başlığı tablonun üstünde, şekil başlığı şeklin altında
 \captionsetup{labelfont=bf,labelsep=period,font=footnotesize,skip=6pt}
@@ -91,15 +91,16 @@ This study compares three approaches for extracting the vendor name, date, addre
 \textbf{Keywords:} Document AI, key information extraction, OCR, LayoutLMv3, Donut, template-disjoint evaluation
 
 \section{GİRİŞ}
+
+\subsection{Problem ve Motivasyon}
 \textbf{Belgeden alan çıkarımı} (\textit{key information extraction}, KIE), yarı yapılandırılmış bir belge görüntüsünden önceden tanımlı alanların değerlerini bulup yapılandırılmış bir kayda dönüştürme görevidir. Bir fişte bu alanlar tipik olarak satıcı unvanı, tarih, adres ve toplam tutardır (Huang vd., 2019; Laatiri vd., 2023). Muhasebe, masraf yönetimi ve arşiv süreçlerinde bu alanlar hâlâ büyük ölçüde elle girilir.
 
 Görev üç nedenle zordur. Birincisi, taranmış veya telefonla çekilmiş belgelerde bulanıklık, eğiklik ve termal kâğıt solması karakter tanıma (OCR) hatası üretir; tutar alanında tek karakterlik hata kaydı tamamen yanlış yapar (Huang vd., 2019). İkincisi, aynı alan her satıcıda farklı konumda ve farklı etiketle yer alır. Üçüncüsü, aynı değer farklı biçimlerde yazılabilir (25.10.2026, 25/10/26, 25 Ekim 2026).
 
-Literatürde iki ana yaklaşım vardır. Klasik yaklaşım belgeyi önce OCR ile metne çevirir, sonra düzenli ifade ve anahtar kelime kurallarıyla alanları seçer. Uçtan uca belge modelleri ise metni, konumu ve görüntüyü birlikte öğrenir: LayoutLMv3 OCR çıktısını görüntü yamalarıyla birleştirir (Huang vd., 2022), Donut ise OCR kullanmadan görüntüden doğrudan alan dizisi üretir (Kim vd., 2022). Vize raporunda bu yaklaşımların literatürde yalnızca tek bir toplam skorla karşılaştırıldığı, hataların kaynağının ayrıştırılmadığı ve kıyas setlerinin şablon tekrarı nedeniyle genellemeyi abarttığı gösterilmiş, bu boşlukları sınayan bir deney tasarlanmıştı. Bu makale o deneyin sonuçlarını raporlar.
+Literatürde iki ana yaklaşım vardır. Klasik yaklaşım belgeyi önce OCR ile metne çevirir, sonra düzenli ifade ve anahtar kelime kurallarıyla alanları seçer. Uçtan uca belge modelleri ise metni, konumu ve görüntüyü birlikte öğrenir: LayoutLMv3 OCR çıktısını görüntü yamalarıyla birleştirir (Huang vd., 2022), Donut ise OCR kullanmadan görüntüden doğrudan alan dizisi üretir (Kim vd., 2022).
 
-\textbf{Yaklaşımlar.} Alan çıkarımı yöntemleri OCR’a bağımlılık ve düzen temsili bakımından gruplanabilir (Cui vd., 2021). Kural tabanlı sistemler eğitim verisi gerektirmez ve güçlü olabilir: SROIE 2019’un anahtar bilgi çıkarımı görevini, OCR çıktısını sözlükle düzelten ve her alan için ayrı düzenli ifadeler kullanan bir sistem 90,49 ile kazanmıştır (Huang vd., 2019). OCR + dizi etiketleme yaklaşımında BERT (Devlin vd., 2019) gibi metin modelleriyle her token BIO şemasıyla etiketlenir (Hwang vd., 2019). LayoutLM ailesi kelime kutularını (Xu vd., 2020), ardından görüntü özelliklerini (Xu vd., 2021) metne ekler; BROS ve LiLT göreli konum ve dilden bağımsız düzen kodlaması önerir (Hong vd., 2022; Wang vd., 2022). LayoutLMv3, görüntüyü ViT tarzı doğrusal yama gömmesiyle temsil eder ve maskeli dil modelleme, maskeli görüntü modelleme ve kelime-yama hizalama amaçlarıyla 11 milyon belgede ön eğitilir; base modeli CORD’da 96,56 F1 raporlar (Huang vd., 2022). Donut, Swin Transformer kodlayıcı ile BART tabanlı çözücüden oluşur, OCR kullanmaz ve CORD’da 84,1 alan F1’i raporlar (Kim vd., 2022). Büyük dil modelleri şema verilerek sıfır atışla da kullanılabilir (Perot vd., 2024); ancak bu çalışmada kişisel verinin üçüncü tarafa gönderilmemesi için bu yol bilinçli olarak dışarıda bırakılmıştır (Etik Beyanı).
-
-\textbf{Literatür boşlukları.} Vize raporunda dört boşluk tanımlanmıştı:
+\subsection{Literatür Boşluğu}
+Vize raporunda bu yaklaşımların karşılaştırılmasında dört boşluk tanımlanmış ve bunları sınayan bir deney tasarlanmıştı; bu makale o deneyin sonuçlarını raporlar:
 \begin{itemize}
   \item \textbf{B1 -- Türkçe veri yok.} Yaygın kıyas setleri İngilizcedir (FUNSD (Jaume vd., 2019), SROIE (Huang vd., 2019), CORD (Park vd., 2019)); çok dilli XFUND yedi dil içerir, Türkçe yoktur; dil değiştiğinde LayoutXLM’in F1’i 0,794’ten 0,556’ya düşer (Xu vd., 2022).
   \item \textbf{B2 -- Tek skor.} Makaleler alan başına sonuç vermez; oysa yanlış bir toplam tutar, yanlış yazılmış bir adresten çok daha maliyetlidir.
@@ -108,14 +109,18 @@ Literatürde iki ana yaklaşım vardır. Klasik yaklaşım belgeyi önce OCR ile
 \end{itemize}
 Bu çalışma B2 ve B3’e doğrudan, B4’e kendi şablon ayrık bölünmemizle, B1’e ise küçük bir Türkçe test kümesi ve Türkçe ince ayarla yanıt verir.
 
-\textbf{Araştırma soruları.}
+\subsection{Literatürde Kullanılan Yöntemler}
+Alan çıkarımı yöntemleri OCR’a bağımlılık ve düzen temsili bakımından gruplanabilir (Cui vd., 2021). Kural tabanlı sistemler eğitim verisi gerektirmez ve güçlü olabilir: SROIE 2019’un anahtar bilgi çıkarımı görevini, OCR çıktısını sözlükle düzelten ve her alan için ayrı düzenli ifadeler kullanan bir sistem 90,49 ile kazanmıştır (Huang vd., 2019). OCR + dizi etiketleme yaklaşımında BERT (Devlin vd., 2019) gibi metin modelleriyle her token BIO şemasıyla etiketlenir (Hwang vd., 2019). LayoutLM ailesi kelime kutularını (Xu vd., 2020), ardından görüntü özelliklerini (Xu vd., 2021) metne ekler; BROS ve LiLT göreli konum ve dilden bağımsız düzen kodlaması önerir (Hong vd., 2022; Wang vd., 2022). LayoutLMv3, görüntüyü ViT tarzı doğrusal yama gömmesiyle temsil eder ve maskeli dil modelleme, maskeli görüntü modelleme ve kelime-yama hizalama amaçlarıyla 11 milyon belgede ön eğitilir; base modeli CORD’da 96,56 F1 raporlar (Huang vd., 2022). Donut, Swin Transformer kodlayıcı ile BART tabanlı çözücüden oluşur, OCR kullanmaz ve CORD’da 84,1 alan F1’i raporlar (Kim vd., 2022). Büyük dil modelleri şema verilerek sıfır atışla da kullanılabilir (Perot vd., 2024); ancak bu çalışmada kişisel verinin üçüncü tarafa gönderilmemesi için bu yol bilinçli olarak dışarıda bırakılmıştır (Bölüm~6).
+
+\subsection{Araştırma Soruları ve Katkılar}
+Çalışma şu üç soruyu yanıtlamayı amaçlar:
 \begin{enumerate}
   \item \textbf{AS1:} OCR + kural boru hattı ile uçtan uca modeller arasında \textit{alan başına} doğruluk farkı ne kadardır? Fark tarih, tutar, unvan ve adreste aynı mıdır?
   \item \textbf{AS2:} Hatalar hangi kaynaktan doğar: OCR hatası mı, yanlış parçanın seçilmesi mi, biçim farkı mı?
   \item \textbf{AS3:} Görüntü kalitesi düştükçe (bulanıklık, düşük çözünürlük, JPEG sıkıştırması) hangi yaklaşım önce bozulur?
 \end{enumerate}
 
-\textbf{Katkılar.}
+Çalışmanın katkıları şunlardır:
 \begin{itemize}
   \item Üç yaklaşımın aynı OCR çıktısı, aynı normalizasyon ve aynı değerlendirme betiğiyle alan başına, güven aralıklı karşılaştırması.
   \item OCR hatasının maliyetini doğrudan ölçen kontrol koşulları (A*, B*) ve sıralı karar kuralına dayalı bir hata tipolojisi.
@@ -260,9 +265,9 @@ Yeni satıcılarda üç yöntem farklı davranır. Kurallar ve LayoutLMv3 düşm
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.7\textwidth]{corrupt_blur.png}\\[2pt]
-\includegraphics[width=0.7\textwidth]{corrupt_scale.png}\\[2pt]
-\includegraphics[width=0.7\textwidth]{corrupt_jpeg.png}
+\includegraphics[width=0.64\textwidth]{corrupt_blur.png}\\[2pt]
+\includegraphics[width=0.64\textwidth]{corrupt_scale.png}\\[2pt]
+\includegraphics[width=0.64\textwidth]{corrupt_jpeg.png}
 \caption{Bozulma seviyesine karşı alan başına tam eşleşme (standart test kümesinden sabit 100 fiş). Üstte Gauss bulanıklığı, ortada ölçek küçültme, altta JPEG kalitesi.}
 \label{fig:corrupt}
 \end{figure}
@@ -324,7 +329,16 @@ Fiş başına süre OCR dahil kurallarda 0,38 sn, LayoutLMv3’te 0,49 sn, Donut
 
 \textbf{H4 (şablon ayrık bölünmede ve Türkçe fişlerde başarım düşer; en sık hata biçim farkı olur): kısmen desteklendi.} Türkçe fişlerde üç yöntem de belirgin biçimde düşmüştür. Şablon ayrık bölünmede ise düşüş yalnızca Donut’ta görülmüştür; LayoutLMv3’ün gerçek OCR ile düşmemesi, Laatiri vd.’nın bildirdiği 7,25 puanlık düşüşten (Laatiri vd., 2023) farklıdır. Fark iki nedenle açıklanabilir: onların sonucu hatasız OCR ve varlık F1’i ile, bizimki tam eşleşme ve kendi bölünmemizle ölçülmüştür; ayrıca bizim B koşulunda yanlışların çoğu OCR kaynaklı olduğu için şablon ezberinin payı küçük kalmaktadır. Bizim B* koşulumuzda da düşüş vardır, ancak küçüktür (1,6 puan). “En sık hata biçim farkı olur” kısmı reddedilmiştir: Türkçe fişlerde baskın sınıf OCR’dır, biçim ikinci sıradadır. Türkçe ince ayar sonucu B1 boşluğu için de bir yanıt verir: XFUND’da LayoutXLM’in dil değişince kaybettiği başarımı dil içi ince ayarla geri kazandığı gözlenmişti (Xu vd., 2022); bizim düzenekte bu geri kazanım OCR’sız modelde büyüktür (+50 puan), OCR’a bağlı modelde ise Türkçe OCR kalitesiyle sınırlı kalır (+20 puan).
 
-\subsection{Sınırlılıklar}
+% ---------------------------------------------------------------- 4
+\section{SONUÇLAR}
+Aynı fişler, aynı OCR ve aynı değerlendirmeyle yapılan karşılaştırma üç sonuç verir. Birincisi, alan başına bakıldığında yöntemler arasındaki fark kalıplı alanlarda küçük, serbest metinli alanlarda büyüktür; tek bir toplam skor bu farkı gizler. İkincisi, OCR tabanlı boru hatlarında hataların büyük çoğunluğu okuma hatasıdır ve iki modelin sıralamasını mimariden çok OCR kalitesi belirler. Üçüncüsü, standart SROIE skoru uçtan uca, OCR’sız bir model için iyimserdir: Donut yeni satıcılarda 25 puan kaybeder, OCR’a dayanan LayoutLMv3 ise kaybetmez. Donut buna karşın düşük çözünürlüğe ve sıkıştırmaya en dayanıklı yöntemdir. Türkçe fişlerde dil içi ince ayar OCR’sız Donut’u 0,18’den 0,68’e çıkarır; OCR’a bağlı LayoutLMv3 ise Türkçe OCR’ın okuyabildiğiyle sınırlı kalır.
+
+Uygulayıcı için öneri bağlama göre değişir. Satıcı kümesi sabit ve görüntü kalitesi değişkense Donut; yeni satıcılara genelleme gerekiyorsa iyi bir OCR ile LayoutLMv3; eğitim verisi yoksa ve alanlar kalıplıysa kurallar makul bir başlangıçtır.
+
+Gelecek çalışmalar için üç yön önerilir: (i) TM-43’ün farklı mağazalardan, maskelenmiş fişlerle genişletilip Türkçe ince ayarlı modellerin bu kümede yeniden sınanması ve tek bir mağazaya az örnekle (5–20 fiş) uyumun ölçülmesi; (ii) Tesseract yerine daha güçlü açık kaynak OCR motorlarıyla (PaddleOCR, docTR) B’nin yeniden ölçülmesi; (iii) Donut’un ezberini azaltmak için satıcı adlarını maskeleyen veri artırma ya da şablon ayrık doğrulama ile erken durdurma.
+
+% ---------------------------------------------------------------- 5
+\section{SINIRLILIKLAR}
 \begin{itemize}
   \item \textbf{Kuralların ayarlanması.} Kurallar standart bölünmenin eğitim fişlerine bakılarak yazılmıştır. Şablon ayrık test kümesi bu fişlerin bir kısmını içerdiği için A ve A*’ın şablon ayrık skorları iyimserdir. Kurallar öğrenmediği için şablon ayrık bölünme asıl olarak B ve C için anlamlıdır.
   \item \textbf{Etiket gürültüsü.} SROIE’nin özgün etiketlerinde topluluk tarafından düzeltilmiş hatalar bildirilmiştir (Zhang vd., 2019); kullandığımız sürümde de basılı metinle çelişen değerler vardır (\texttt{test\_000}: “81750” ve “B1750”); hatasız OCR koşulundaki 55 OCR sınıfı yanlış bu gürültünün bir üst sınırını verir. Türkçe etiketlerde de yazım hataları vardır. Vize tasarımında öngörülen \%20’lik çift etiketleme TR-Fiş-50’de, etiketler hazır veri setinden geldiği için yapılmamış; yalnızca TM-43’te yapılmıştır (36/36).
@@ -336,31 +350,25 @@ Fiş başına süre OCR dahil kurallarda 0,38 sn, LayoutLMv3’te 0,49 sn, Donut
   \item \textbf{OCR motoru.} Sonuçlar ücretsiz Tesseract’a bağlıdır; ticari bir OCR ile A ve B’nin skorları büyük olasılıkla A* ve B*’a yaklaşır.
 \end{itemize}
 
+% ---------------------------------------------------------------- 6
+\section{ETİK VE UYUM}
+\textbf{Kişisel veri.} Fişler ad, telefon, kart numarasının son haneleri ve satın alma geçmişi gibi kişisel veriler içerebilir; Türkiye’de bu verilerin işlenmesi 6698 sayılı KVKK kapsamındadır (Kişisel Verilerin Korunması Kanunu, 2016). SROIE ve TR-Fiş-50 herkese açık veri setleridir. TM-43 ise yazarın kendi alışveriş fişleridir ve kasiyer adı ya da kart numarasının bir kısmı gibi bilgiler içerebilir. Bu fişler maskelenmediği için hiçbir aşamada yerel bilgisayardan çıkarılmamıştır: bulut GPU’suna, kod deposuna ve demo sunucusuna yüklenmemiş, makalede görüntüleri gösterilmemiş ve mağaza adı verilmemiştir. TR-Fiş-50 fişleri de temkinli bir varsayımla kişisel veri gibi ele alınmış; sıfır atışlı testleri yalnızca yerelde yapılmış, görüntüleri ve tahminleri depoya ve demo sunucusuna konmamıştır. Depoda yalnızca toplu skorlar bulunur.
+
+\textbf{Yurt dışına aktarım ve bulut servisleri.} KVKK’nın 2024’te değişen 9. maddesi yurt dışına aktarımı yeterlilik kararı veya uygun güvencelere bağlar (Kişisel Verilerin Korunması Kanunu, 2016; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Yönetmelik, 2024). Bu nedenle hiçbir aşamada bulut OCR ya da büyük dil modeli API’si kullanılmamıştır; bütün çıkarım yerelde çalışan modellerle yapılır. Bulut GPU’sunda (Kaggle) yalnızca herkese açık veriler işlenmiştir: SROIE ve Türkçe ince ayar için SCU-CENG fişleri. Türkçe fişler bulut ortamına özel bir paket olarak yüklenmemiş, eğitim sırasında doğrudan herkese açık kaynağından indirilmiştir; yeni bir ifşa oluşturmaz. Gerçek kullanımda kişisel fişlerin yalnızca yerelde işlenmesi gerekir. Demo yerelde çalışır ve yüklenen görüntüyü dışarı göndermez; sunucuda yayımlanan sürümde yalnızca SROIE örnekleri bulunur.
+
+\textbf{Lisanslar.} Kod MIT lisanslıdır. SROIE CC BY 2.0, SCU-CENG veri seti MIT lisanslıdır. Donut kodu ve ağırlıkları MIT lisanslıdır; LayoutLMv3 ağırlıkları ise CC BY-NC-SA 4.0 ile yalnızca ticari olmayan kullanıma açıktır (Schmid, t.y.). Ürünleştirme hâlinde B yolunda lisansı uygun bir model seçilmesi gerekir.
+
 \textbf{Kullanım riskleri.} En iyi koşulda bile dört alandan birinde yanlış değer üretilmektedir; Türkçe fişlerde bu oran çok daha yüksektir. Yanlış okunan bir tutar hatalı ödeme veya beyana yol açabilir. Sistem bu yüzden karar verici değil, insan onayına sunulan bir ön doldurma aracı olarak tasarlanmıştır; demo her alanın kaynağını görüntü üzerinde renkli kutuyla göstererek kullanıcının kontrolünü kolaylaştırır. Sahte belge üretimini kolaylaştıracak bir bileşen geliştirilmemiştir.
-
-% ---------------------------------------------------------------- 4
-\section{SONUÇLAR}
-Aynı fişler, aynı OCR ve aynı değerlendirmeyle yapılan karşılaştırma üç sonuç verir. Birincisi, alan başına bakıldığında yöntemler arasındaki fark kalıplı alanlarda küçük, serbest metinli alanlarda büyüktür; tek bir toplam skor bu farkı gizler. İkincisi, OCR tabanlı boru hatlarında hataların büyük çoğunluğu okuma hatasıdır ve iki modelin sıralamasını mimariden çok OCR kalitesi belirler. Üçüncüsü, standart SROIE skoru uçtan uca, OCR’sız bir model için iyimserdir: Donut yeni satıcılarda 25 puan kaybeder, OCR’a dayanan LayoutLMv3 ise kaybetmez. Donut buna karşın düşük çözünürlüğe ve sıkıştırmaya en dayanıklı yöntemdir. Türkçe fişlerde dil içi ince ayar OCR’sız Donut’u 0,18’den 0,68’e çıkarır; OCR’a bağlı LayoutLMv3 ise Türkçe OCR’ın okuyabildiğiyle sınırlı kalır.
-
-Uygulayıcı için öneri bağlama göre değişir. Satıcı kümesi sabit ve görüntü kalitesi değişkense Donut; yeni satıcılara genelleme gerekiyorsa iyi bir OCR ile LayoutLMv3; eğitim verisi yoksa ve alanlar kalıplıysa kurallar makul bir başlangıçtır.
-
-Gelecek çalışmalar için üç yön önerilir: (i) TM-43’ün farklı mağazalardan, maskelenmiş fişlerle genişletilip Türkçe ince ayarlı modellerin bu kümede yeniden sınanması ve tek bir mağazaya az örnekle (5–20 fiş) uyumun ölçülmesi; (ii) Tesseract yerine daha güçlü açık kaynak OCR motorlarıyla (PaddleOCR, docTR) B’nin yeniden ölçülmesi; (iii) Donut’un ezberini azaltmak için satıcı adlarını maskeleyen veri artırma ya da şablon ayrık doğrulama ile erken durdurma.
 
 % ---------------------------------------------------------------- ARKA BÖLÜMLER
 \section*{Teşekkür}
-TM-43 fişlerinin ikinci etiketlemesini yapan arkadaşıma teşekkür ederim. Çalışma herhangi bir proje tarafından desteklenmemiştir; model eğitimleri ücretsiz Kaggle Notebooks ortamında yapılmıştır.
+TM-43 fişlerinin ikinci etiketlemesini yapan arkadaşıma teşekkür ederim. Çalışma herhangi bir proje tarafından desteklenmemiştir.
 
 \section*{Yazar Katkıları}
 Berkay DERİN: (a) Fikir, (b) Çalışma Tasarısı, Yöntem, (c) Literatür Taraması, (e) Malzeme, Kaynak Sağlama, (f) Veri Toplama, (g) Veri Analizi, Yorumlama, (h) Metin Yazma, (ı) Eleştirel İnceleme
 
 \section*{Etik Beyanı}
 Bu çalışmada, “Yükseköğretim Kurumları Bilimsel Araştırma ve Yayın Etiği Yönergesi” kapsamında uyulması gerekli tüm kurallara uyulduğunu, bahsi geçen yönergenin “Bilimsel Araştırma ve Yayın Etiğine Aykırı Eylemler” başlığı altında belirtilen eylemlerden hiçbirinin gerçekleştirilmediğini taahhüt ederim. Çalışma insan veya hayvan deneyi içermediğinden etik kurul izni gerektirmemektedir.
-
-\textbf{Kişisel veri.} Fişler ad, telefon, kart numarasının son haneleri ve satın alma geçmişi gibi kişisel veriler içerebilir; Türkiye’de bu verilerin işlenmesi 6698 sayılı KVKK kapsamındadır (Kişisel Verilerin Korunması Kanunu, 2016). SROIE ve TR-Fiş-50 herkese açık veri setleridir. TM-43 ise yazarın kendi alışveriş fişleridir ve kasiyer adı ya da kart numarasının bir kısmı gibi bilgiler içerebilir. Bu fişler maskelenmediği için hiçbir aşamada yerel bilgisayardan çıkarılmamıştır: bulut GPU’suna, kod deposuna ve demo sunucusuna yüklenmemiş, makalede görüntüleri gösterilmemiş ve mağaza adı verilmemiştir. TR-Fiş-50 fişleri de temkinli bir varsayımla kişisel veri gibi ele alınmış; sıfır atışlı testleri yalnızca yerelde yapılmış, görüntüleri ve tahminleri depoya ve demo sunucusuna konmamıştır. Depoda yalnızca toplu skorlar bulunur.
-
-\textbf{Yurt dışına aktarım ve bulut servisleri.} KVKK’nın 2024’te değişen 9. maddesi yurt dışına aktarımı yeterlilik kararı veya uygun güvencelere bağlar (Kişisel Verilerin Korunması Kanunu, 2016; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Yönetmelik, 2024). Bu nedenle hiçbir aşamada bulut OCR ya da büyük dil modeli API’si kullanılmamıştır; bütün çıkarım yerelde çalışan modellerle yapılır. Bulut GPU’sunda (Kaggle) yalnızca herkese açık veriler işlenmiştir: SROIE ve Türkçe ince ayar için SCU-CENG fişleri. Türkçe fişler bulut ortamına özel bir paket olarak yüklenmemiş, eğitim sırasında doğrudan herkese açık kaynağından indirilmiştir; yeni bir ifşa oluşturmaz. Gerçek kullanımda kişisel fişlerin yalnızca yerelde işlenmesi gerekir. Demo yerelde çalışır ve yüklenen görüntüyü dışarı göndermez; sunucuda yayımlanan sürümde yalnızca SROIE örnekleri bulunur.
-
-\textbf{Lisanslar.} Kod MIT lisanslıdır. SROIE CC BY 2.0, SCU-CENG veri seti MIT lisanslıdır. Donut kodu ve ağırlıkları MIT lisanslıdır; LayoutLMv3 ağırlıkları ise CC BY-NC-SA 4.0 ile yalnızca ticari olmayan kullanıma açıktır (Schmid, t.y.). Ürünleştirme hâlinde B yolunda lisansı uygun bir model seçilmesi gerekir.
 
 \section*{Yapay Zekâ Aracı Kullanım Beyanı}
 Bu çalışmada Anthropic’in Claude modeli, Claude Code arayüzü üzerinden aşağıdaki işlerde kullanılmıştır:
