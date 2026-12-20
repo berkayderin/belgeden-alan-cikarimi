@@ -13,7 +13,10 @@ Aynı fiş üç farklı yoldan geçirilir ve alan başına karşılaştırılır
 | **B\* (kontrol)** | Veri setinin hatasız OCR'ı → LayoutLMv3 |
 | **C · Donut** | Görüntü → Donut → alan dizisi (OCR yok) |
 
-Araştırma soruları, hipotezler ve literatür için: `ODEV_OZETI.md` ve rapor (`paper/`).
+- **Makale (final, 12 sayfa):** [`paper/makale.pdf`](paper/makale.pdf) (kaynak: `paper/makale.tex`)
+- **Canlı demo:** http://fisalancikarimi-demo-vsr8mz-22eb3a-91-98-193-32.sslip.io (yalnızca `http://`; CPU sunucu,
+  fiş başına ~30 sn)
+- Araştırma soruları, hipotezler ve plan: `ODEV_OZETI.md`
 
 ## Kurulum
 
@@ -48,8 +51,11 @@ bash scripts/run_models.sh     # B, B*, C, Türkçe test, bozulma, süre, tablol
 B ve C eğitimleri ücretsiz bir GPU'da yapıldı (Kaggle Notebooks, Tesla T4).
 Yerelde hazırlanan paket (kod + bölünmeler + Tesseract OCR önbelleği) yüklenir ve
 `bash scripts/colab_run.sh <aşama>` çalıştırılır. Aşamalar: `layoutlmv3`, `donut_standard`, `corrupt`,
-`donut_template`. B, A ile birebir aynı OCR çıktısını kullanır. Türkçe fişler buluta yüklenmez;
-onların tahmini yerelde yapılır (`run_models.sh` 3. adım).
+`donut_template`, `tr_fis`. B, A ile birebir aynı OCR çıktısını kullanır. TR-Fiş-50'nin sıfır atışlı
+tahmini yerelde yapılır (`run_models.sh` 3. adım); kendi fişlerimiz (TM-43) hiçbir aşamada buluta çıkmaz.
+
+Eğitilmiş model ağırlıkları (~1,3 GB) depoda yoktur; yukarıdaki aşamalarla yeniden üretilir ve
+`models/layoutlmv3_tesseract_standard/`, `models/donut_standard/` altına konur.
 
 Süreler (T4): LayoutLMv3 eğitimi ~8 dk (10 epoch), Donut eğitimi ~21 dk (4 epoch).
 
@@ -65,7 +71,15 @@ Fiş görüntüsü yükleyin ya da SROIE örneklerinden birini seçin. Model kla
 A, B ve C yan yana çalışır. Bulunan alanlar tabloda, OCR kutuları alan renkleriyle görüntüde gösterilir.
 SROIE örneklerinde doğru cevap ve ✓/✗ da görünür. Her şey yerelde çalışır; görüntü dışarı gönderilmez.
 
-Docker: `docker build -t fis-demo . && docker run -p 7860:7860 fis-demo` (yalnızca SROIE örnekleri içerir).
+Docker (yalnızca SROIE örnekleri içerir; modeller imaja girmez, klasör olarak bağlanır):
+
+```bash
+docker build -t fis-demo .
+docker run -p 7860:7860 -v "$PWD/models:/app/models" fis-demo
+```
+
+Canlı demo bu imajla Dokploy'da çalışır: `main`'e her push'ta yeniden kurulur, modeller sunucuda
+`/srv/fis-demo/models` klasöründen `/app/models`'a bağlanır, bellek sınırı 2,5 GB.
 
 ## Veri
 
@@ -180,6 +194,8 @@ Gözlemler:
   olmadan başka ülkenin fişine aktarım çalışmıyor.
 - **Türkçe ince ayar Donut'u 0,18 → 0,68'e çıkarıyor**, LayoutLMv3'ü yalnızca 0,13 → 0,33'e. LayoutLMv3
   Tesseract'ın okuyabildiğiyle sınırlı: 150 değerin 92'si Türkçe OCR metninde hiç yok (tavan 0,39).
+- **Kendi fişlerimizde (TM-43) aynı tablo tekrarlanıyor**: kurallar 0,49, SROIE modelleri 0,14–0,16. Kuralların
+  tarih (0,86) ve toplamı (0,88) tek şablonda iyi; unvan ve adresi üç yöntem de neredeyse hiç bulamıyor.
 
 Notlar:
 - Kurallar yalnızca standart bölünmenin **eğitim** fişlerine bakılarak ayarlandı. Şablon ayrık test kümesi bu
@@ -201,6 +217,8 @@ src/donut/       C yöntemi: hedef dizi, eğitim, tahmin
 src/corrupt/     bozulma deneyi (bulanıklık, ölçek, JPEG)
 src/eval/        normalizasyon, ölçütler, hata tipolojisi
 app/app.py       Gradio demo
+app/label.py     kendi fişlerimiz için yerel etiketleme sayfası (127.0.0.1)
+paper/           final makalesi (LaTeX, PDF) ve tablolar
 tests/           birim testleri
 results/         metrikler, tablolar, grafikler, eğitim günlükleri
 ```
@@ -209,6 +227,7 @@ results/         metrikler, tablolar, grafikler, eğitim günlükleri
 
 - Sabit tohum: `seed=42` (`src/data.py`).
 - Sabit veri sürümleri: SROIE ve TR-Fiş commit hash'leri indirme betiklerinde.
+- Makale tabloları sonuç dosyalarından üretilir: `python scripts/make_tables.py`.
 - Sabit paket sürümleri: `requirements.txt`. Tesseract 5.5.5 ile denendi.
 - Hiperparametreler: LayoutLMv3 lr 3e-5, batch 4, 10 epoch, pencere 150 kelime / adım 50;
   Donut (`donut-base-finetuned-cord-v2`'den) lr 3e-5, batch 1 × birikim 4, 4 epoch, 1280×960.
@@ -223,4 +242,7 @@ results/         metrikler, tablolar, grafikler, eğitim günlükleri
   sunucusuna konmaz; sıfır atışlı testleri yerelde yapılır. Türkçe ince ayar Kaggle'da yapıldı, ancak fişler
   orada doğrudan herkese açık kaynağından indirildi (yeni bir ifşa yok). Gerçek kişisel fişler yalnızca yerelde
   işlenmeli (KVKK).
+- Kendi fişlerimiz (TM-43) maskelenmediği için yalnızca yerelde işlendi: depoda, demo sunucusunda ve
+  bulutta yok, makalede görüntüleri ve mağaza adı yok. Telefon fotoğraflarının EXIF'i (konum) silindi.
+- Demo sunucusunda yalnızca SROIE örnekleri bulunur.
 - Sistem karar vermez; formu ön doldurur, onayı insan verir.
