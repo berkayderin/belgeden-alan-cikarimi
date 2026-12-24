@@ -129,7 +129,8 @@ with gr.Blocks(title="Fişten Alan Çıkarımı") as demo:
     gr.Markdown(
         "# Fişten Alan Çıkarımı\n"
         "Fiş görüntüsü yükleyin; **company, date, address, total** alanları çıkarılır. "
-        "Her şey bu bilgisayarda çalışır, görüntü dışarı gönderilmez.  \n"
+        "Görüntü yalnızca bu uygulamanın çalıştığı makinede işlenir; bulut OCR veya yapay zekâ API'si kullanılmaz. "
+        "İnternetteki sürümde yüklenen görüntü sunucuya gider: kişisel fiş yüklemeyin.  \n"
         "Renkler: <span style='color:#d62728'>unvan</span> · <span style='color:#1f77b4'>tarih</span> · "
         "<span style='color:#2ca02c'>adres</span> · <span style='color:#ff7f0e'>toplam</span>. "
         "_OCR kutuları A ve B için; C (Donut) OCR kullanmaz._"

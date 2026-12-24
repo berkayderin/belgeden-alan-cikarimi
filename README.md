@@ -69,7 +69,7 @@ python app/app.py      # tarayıcıda http://127.0.0.1:7860
 
 Fiş görüntüsü yükleyin ya da SROIE örneklerinden birini seçin. Model klasörleri (`models/`) varsa
 A, B ve C yan yana çalışır. Bulunan alanlar tabloda, OCR kutuları alan renkleriyle görüntüde gösterilir.
-SROIE örneklerinde doğru cevap ve ✓/✗ da görünür. Her şey yerelde çalışır; görüntü dışarı gönderilmez.
+SROIE örneklerinde doğru cevap ve ✓/✗ da görünür. Yerelde çalıştırıldığında görüntü bilgisayardan çıkmaz. Canlı demoda ise yüklenen görüntü sunucuda işlenir; kişisel fiş yüklemeyin.
 
 Docker (yalnızca SROIE örnekleri içerir; modeller imaja girmez, klasör olarak bağlanır):
 
