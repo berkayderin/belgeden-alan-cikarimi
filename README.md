@@ -69,7 +69,7 @@ python app/app.py      # tarayıcıda http://127.0.0.1:7860
 
 Fiş görüntüsü yükleyin ya da SROIE örneklerinden birini seçin. Model klasörleri (`models/`) varsa
 A, B ve C yan yana çalışır. Bulunan alanlar tabloda, OCR kutuları alan renkleriyle görüntüde gösterilir.
-SROIE örneklerinde doğru cevap ve ✓/✗ da görünür. Yerelde çalıştırıldığında görüntü bilgisayardan çıkmaz. Canlı demoda ise yüklenen görüntü sunucuda işlenir; kişisel fiş yüklemeyin.
+SROIE örneklerinde doğru cevap ve ✓/✗ da görünür. Site beş sekmedir: Proje, Yöntemler, Canlı demo, Sonuçlar, Sınırlar ve kaynaklar. Yerelde çalıştırıldığında görüntü bilgisayardan çıkmaz. Canlı demoda ise yüklenen görüntü sunucuda işlenir; kişisel fiş yüklemeyin.
 
 Docker (yalnızca SROIE örnekleri içerir; modeller imaja girmez, klasör olarak bağlanır):
 
@@ -173,7 +173,7 @@ tek şablondaki başarım.
 C'nin OCR'ı olmadığı için yanlışları "konum" sayılır.
 
 **Bozulma deneyi** (standart test kümesinden sabit 100 fiş, dört alanın ortalaması;
-grafikler `results/figures/corrupt_{blur,scale,jpeg}.png`)
+grafikler `results/figures/corrupt_{blur,scale,jpeg}.png`, makaledeki toplu şekil `corrupt_all.png`)
 
 | Bozulma | A | B | C |
 |---|---|---|---|
@@ -216,7 +216,8 @@ src/layoutlmv3/  B yöntemi: BIO etiketleme, eğitim, tahmin
 src/donut/       C yöntemi: hedef dizi, eğitim, tahmin
 src/corrupt/     bozulma deneyi (bulanıklık, ölçek, JPEG)
 src/eval/        normalizasyon, ölçütler, hata tipolojisi
-app/app.py       Gradio demo
+app/app.py       Gradio demo sitesi (sekmeler ve canlı demo)
+app/pages.py     sitenin metinleri, tabloları ve grafikleri
 app/label.py     kendi fişlerimiz için yerel etiketleme sayfası (127.0.0.1)
 paper/           final makalesi (LaTeX, PDF) ve tablolar
 tests/           birim testleri

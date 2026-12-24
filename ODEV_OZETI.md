@@ -162,7 +162,8 @@ _Son güncelleme: 15.12.2026_
 ### Demo
 - [x] Gradio arayüzü (`app/app.py`): fiş yükle, alanlar tabloda, OCR kutuları renkli, süre, SROIE örneklerinde doğru cevap ve ✓/✗
 - [x] Yerelde çalışıyor: `python app/app.py` → http://127.0.0.1:7860
-- [x] B ve C arayüzde sütun olarak (`load_methods`)
+- [x] B ve C arayüzde sütun olarak (`load_methods`); sonuçlar yöntem bittikçe ekrana gelir
+- [x] Sekmeli site (`app/pages.py`): Proje, Yöntemler, Canlı demo, Sonuçlar, Sınırlar ve kaynaklar
 - [ ] Türkçe mod: dil seçimi (Tesseract tur) ve Türkçe ince ayarlı modeller (yalnızca yerelde)
 - [x] Dockerfile (Tesseract dahil, port 7860)
 - [x] Hetzner/Dokploy'a kurulum (https://fis.berkayderin.com.tr)
