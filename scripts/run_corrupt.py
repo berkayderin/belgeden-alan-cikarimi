@@ -165,6 +165,32 @@ def plot(csv_path):
         fig.tight_layout()
         fig.savefig(fig_dir / f"corrupt_{kind}.png", dpi=150)
         plt.close(fig)
+
+    # Makaledeki Şekil 2: üç bozulma x dört alan tek görselde, basılı boyutta okunur yazıyla
+    colors = {"rules": "#257de0", "layoutlmv3": "#f47230", "donut": "#00b894"}
+    markers = {"rules": "o", "layoutlmv3": "s", "donut": "^"}
+    names = {"company": "Unvan", "date": "Tarih", "address": "Adres", "total": "Toplam"}
+    plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 7.5})
+    fig, axes = plt.subplots(len(LEVELS), len(FIELDS), figsize=(6.1, 3.0), sharey=True)
+    for row, (kind, levels) in zip(axes, LEVELS.items()):
+        for ax, f in zip(row, FIELDS):
+            for m in labels:
+                val = {float(r["level"]): float(r[f]) for r in rows if r["method"] == m and r["kind"] == kind}
+                ax.plot(range(len(levels)), [val[float(x)] for x in levels], color=colors[m],
+                        marker=markers[m], markersize=3.5, linewidth=1.3, label=labels[m])
+            ax.set_xticks(range(len(levels)), [str(x).replace(".", ",") for x in levels])
+            ax.set_ylim(0, 1)
+            ax.set_yticks([0, 0.5, 1], ["0", "0,5", "1"])
+            ax.grid(color="#e3e3e3", linewidth=0.5)
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.tick_params(length=2, pad=2)
+        row[0].set_ylabel(titles[kind].replace(" (σ)", " σ").replace("Gauss b", "B"))
+    for ax, f in zip(axes[0], FIELDS):
+        ax.set_title(names[f], fontsize=8, fontweight="bold")
+    fig.legend(*axes[0][0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, fontsize=8)
+    fig.tight_layout(rect=(0, 0.06, 1, 1), h_pad=0.3, w_pad=0.6)
+    fig.savefig(fig_dir / "corrupt_all.png", dpi=300)
+    plt.close(fig)
     print(f"grafikler: {fig_dir}")
 
 
