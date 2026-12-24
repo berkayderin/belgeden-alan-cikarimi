@@ -68,7 +68,7 @@
 \vspace{0.6\baselineskip}
 {Berkay DERİN\textsuperscript{1}\par}
 \vspace{0.3\baselineskip}
-{\small \textsuperscript{1}Burdur Mehmet Akif Ersoy Üniversitesi, Burdur, Türkiye\par}
+{\small \textsuperscript{1}Burdur Mehmet Akif Ersoy Üniversitesi, Bucak Bilgisayar ve Bilişim Fakültesi, Yazılım Mühendisliği Bölümü, Burdur, Türkiye\par}
 {\small Yapay Zekâ 1 Dersi Final Makalesi, Öğrenci No: 2510140024, Aralık 2026\par}
 {\small Kod: \url{https://github.com/berkayderin/belgeden-alan-cikarimi}\quad Demo: \url{https://fis.berkayderin.com.tr}\par}
 \end{center}
@@ -352,7 +352,7 @@ Gelecek çalışmalar için üç yön önerilir: (i) TM-43’ün farklı mağaza
 
 % ---------------------------------------------------------------- 6
 \section{ETİK VE UYUM}
-\textbf{Kişisel veri.} Fişler ad, telefon, kart numarasının son haneleri ve satın alma geçmişi gibi kişisel veriler içerebilir; Türkiye’de bu verilerin işlenmesi 6698 sayılı KVKK kapsamındadır (Kişisel Verilerin Korunması Kanunu, 2016). SROIE ve TR-Fiş-50 herkese açık veri setleridir. TM-43 ise yazarın kendi alışveriş fişleridir ve kasiyer adı ya da kart numarasının bir kısmı gibi bilgiler içerebilir. Bu fişler maskelenmediği için hiçbir aşamada yerel bilgisayardan çıkarılmamıştır: bulut GPU’suna, kod deposuna ve demo sunucusuna yüklenmemiş, makalede görüntüleri gösterilmemiş ve mağaza adı verilmemiştir. TR-Fiş-50 fişleri de temkinli bir varsayımla kişisel veri gibi ele alınmış; sıfır atışlı testleri yalnızca yerelde yapılmış, görüntüleri ve tahminleri depoya ve demo sunucusuna konmamıştır. Depoda yalnızca toplu skorlar bulunur.
+\textbf{Kişisel veri.} Fişler ad, telefon, kart numarasının son haneleri ve satın alma geçmişi gibi kişisel veriler içerebilir; Türkiye’de bu verilerin işlenmesi 6698 sayılı KVKK kapsamındadır (Kişisel Verilerin Korunması Kanunu, 2016). SROIE ve TR-Fiş-50 herkese açık veri setleridir. TM-43 ise yazarın kendi alışveriş fişleridir ve kasiyer adı ya da kart numarasının bir kısmı gibi bilgiler içerebilir. Bu fişler maskelenmediği için hiçbir aşamada yerel bilgisayardan çıkarılmamıştır: bulut GPU’suna, kod deposuna ve demo sunucusuna yüklenmemiş, makalede görüntüleri gösterilmemiş ve mağaza adı verilmemiştir. TR-Fiş-50 fişleri de temkinli bir varsayımla kişisel veri gibi ele alınmış; sıfır atışlı testleri yalnızca yerelde yapılmış, görüntüleri ve tahminleri depoya ve demo sunucusuna konmamıştır.
 
 \textbf{Yurt dışına aktarım ve bulut servisleri.} KVKK’nın 2024’te değişen 9. maddesi yurt dışına aktarımı yeterlilik kararı veya uygun güvencelere bağlar (Kişisel Verilerin Korunması Kanunu, 2016; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik, 2024). Bu nedenle hiçbir aşamada bulut OCR ya da büyük dil modeli API’si kullanılmamıştır; bütün çıkarım yerelde çalışan modellerle yapılır. Bulut GPU’sunda (Kaggle) yalnızca herkese açık veriler işlenmiştir: SROIE ve Türkçe ince ayar için SCU-CENG fişleri. Türkçe fişlerin görüntüleri Kaggle’da doğrudan herkese açık kaynağından indirilmiş, yerelde üretilen OCR metinleri (660 eğitim ve 50 test fişi) ise özel bir paketle yüklenmiştir. Gerçek kullanımda kişisel fişlerin yalnızca yerelde işlenmesi gerekir. Demo yerelde çalıştırıldığında görüntü bilgisayardan çıkmaz. Yayımlanan sürümde ise yüklenen görüntü yurt dışındaki bir sunucuda işlenir; bu sürümde yalnızca SROIE örnekleri bulunur ve kişisel fiş yüklenmemelidir.
 
@@ -365,10 +365,10 @@ Gelecek çalışmalar için üç yön önerilir: (i) TM-43’ün farklı mağaza
 TM-43 fişlerinin ikinci etiketlemesini yapan arkadaşıma teşekkür ederim. Çalışma herhangi bir proje tarafından desteklenmemiştir.
 
 \section*{Yazar Katkıları}
-Berkay DERİN: (a) Fikir, (b) Çalışma Tasarısı, Yöntem, (c) Literatür Taraması, (e) Malzeme, Kaynak Sağlama, (f) Veri Toplama, (g) Veri Analizi, Yorumlama, (h) Metin Yazma, (ı) Eleştirel İnceleme
+Berkay DERİN: (a) Fikir, (b) Çalışma Tasarısı, Yöntem, (c) Literatür Taraması, (e) Malzeme, Kaynak Sağlama, (f) Veri Toplama, (g) Veri Analizi, Yorumlama, (h) Metin Yazma (taslaklar yapay zekâ aracıyla), (ı) Eleştirel İnceleme
 
 \section*{Etik Beyanı}
-Bu çalışmada, “Yükseköğretim Kurumları Bilimsel Araştırma ve Yayın Etiği Yönergesi” kapsamında uyulması gerekli tüm kurallara uyulduğunu, bahsi geçen yönergenin “Bilimsel Araştırma ve Yayın Etiğine Aykırı Eylemler” başlığı altında belirtilen eylemlerden hiçbirinin gerçekleştirilmediğini taahhüt ederim. Çalışma insan veya hayvan deneyi içermediğinden etik kurul izni gerektirmemektedir.
+Bu çalışmada, “Yükseköğretim Kurumları Bilimsel Araştırma ve Yayın Etiği Yönergesi” kapsamında uyulması gerekli tüm kurallara uyulduğunu, bahsi geçen yönergenin “Bilimsel Araştırma ve Yayın Etiğine Aykırı Eylemler” başlığı altında belirtilen eylemlerden hiçbirinin gerçekleştirilmediğini taahhüt ederim. Çalışma anket, görüşme ya da insan veya hayvan deneyi içermediği için etik kurul izni alınmamıştır.
 
 \section*{Yapay Zekâ Aracı Kullanım Beyanı}
 Bu çalışmada Anthropic’in Claude modeli, Claude Code arayüzü üzerinden aşağıdaki işlerde kullanılmıştır:
@@ -377,7 +377,7 @@ Bu çalışmada Anthropic’in Claude modeli, Claude Code arayüzü üzerinden a
   \item \textbf{Deneylerin yürütülmesi:} yerel komutların ve Kaggle üzerindeki eğitimlerin çalıştırılması ve izlenmesi.
   \item \textbf{Yazım:} vize raporunun ve bu makalenin taslaklarının hazırlanması, literatürün özetlenmesi.
 \end{itemize}
-Araştırma soruları, hipotezler ve deney tasarımı vize aşamasında belirlenmiştir. Bu makaledeki bütün sayılar depodaki betiklerin ürettiği dosyalardan (\texttt{results/}) alınmıştır; Tablo~\ref{tab:corrupt} ve metin içindeki değerleri bu dosyalardan yapay zekâ aracı aktarmıştır. Kod, sonuçlar ve metin öğrenci tarafından gözden geçirilmiştir; içerikten öğrenci sorumludur. Bulut OCR veya büyük dil modeli API’si deneyin hiçbir bileşeninde kullanılmamış, çıkarım için yapay zekâ asistanından yararlanılmamıştır. Asistan geliştirme sırasında herkese açık setlerden örnek fiş görüntüleri (en az bir SCU-CENG fişi) ve fişlerin OCR metinlerini görmüştür. TM-43’ün etiket kontrolünde asistan yalnızca alan değerlerinin özetini (mağaza unvanı, adres ve tarih ile tutarın biçimi) görmüş, görüntüleri görmemiştir.
+Araştırma soruları, hipotezler ve deney tasarımı vize aşamasında belirlenmiştir. Bu makaledeki bütün sayılar depodaki betiklerin ürettiği dosyalardan (\texttt{results/}) alınmıştır; Tablo~\ref{tab:corrupt} ve metin içindeki değerleri bu dosyalardan yapay zekâ aracı aktarmıştır. Kod, sonuçlar ve metin öğrenci tarafından gözden geçirilmiştir; içerikten öğrenci sorumludur. Alan çıkarımında yapay zekâ asistanından yararlanılmamıştır. Asistan geliştirme sırasında herkese açık setlerden örnek fiş görüntüleri (en az bir SCU-CENG fişi) ve fişlerin OCR metinlerini görmüştür. TM-43’ün etiket kontrolünde asistan yalnızca alan değerlerinin özetini (mağaza unvanı, adres ve tarih ile tutarın biçimi) görmüş, görüntüleri görmemiştir.
 
 \section*{Çıkar Çatışması}
 Yazar çıkar çatışması bildirmemiştir.
